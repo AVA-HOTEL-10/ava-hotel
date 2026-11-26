@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AVA | Sistema de Gestión</title>
+  <!-- MEJORA NOMBRE EMPRESA: título neutro hasta leer la configuración. -->
+  <title>Sistema de Gestión</title>
   <meta name="description" content="AVA Sistema de Gestión para hoteles y negocios" />
 
   <!-- Firebase SDK v9 compat -->
@@ -98,6 +99,14 @@
     }
     .brand-title { margin:0; font-size: 29px; line-height:1; letter-spacing:-.04em; }
     .brand-sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+    /* MEJORA NOMBRE EMPRESA: recorte exclusivamente en la marca; conserva tamaños originales. */
+    .brand-row > div:last-child { min-width:0; flex:1 1 auto; }
+    [data-nombre-empresa] { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .brand-mark[data-nombre-empresa] { flex:0 0 52px; min-width:0; }
+    .brand-mark.nombre-empresa-larga { font-size:11px; letter-spacing:0; padding:0 3px; }
+    .brand-title[data-nombre-empresa] { display:block; max-width:100%; }
+
 
     .sidebar {
       background: var(--sidebar);
@@ -479,12 +488,13 @@
   </style>
 </head>
 <body>
-  <div id="loginScreen" class="login-screen">
+  <!-- MEJORA NOMBRE EMPRESA: evitar mostrar la marca predeterminada durante la lectura. -->
+  <div id="loginScreen" class="login-screen hidden">
     <div class="login-card">
       <div class="brand-row">
-        <div class="brand-mark">AVA</div>
+        <div class="brand-mark" data-nombre-empresa title=""></div>
         <div>
-          <h1 class="brand-title">AVA</h1>
+          <h1 class="brand-title" data-nombre-empresa title=""></h1>
           <p class="brand-sub">Sistema de gestión hotelera y comercial</p>
         </div>
       </div>
@@ -506,9 +516,9 @@
   <div id="app" class="app-shell hidden">
     <aside id="sidebar" class="sidebar">
       <div class="brand-row">
-        <div class="brand-mark">AVA</div>
+        <div class="brand-mark" data-nombre-empresa title=""></div>
         <div>
-          <h1 class="brand-title">AVA</h1>
+          <h1 class="brand-title" data-nombre-empresa title=""></h1>
           <p class="brand-sub">Gestión en tiempo real</p>
         </div>
       </div>
@@ -608,6 +618,19 @@ const NEW_COLLECTIONS = Object.freeze({
 /* =========================
    3. UTILIDADES GENERALES
    ========================= */
+// MEJORA NOMBRE EMPRESA: usa solo texto seguro y el campo existente de Configuración.
+function aplicarNombreEmpresa() {
+  const nombre = typeof businessConfig?.nombreEmpresa === 'string'
+    ? businessConfig.nombreEmpresa.trim() : '';
+  const visible = nombre || 'AVA';
+  document.querySelectorAll('[data-nombre-empresa]').forEach(el => {
+    el.textContent = visible;
+    el.title = visible;
+    el.classList.toggle('nombre-empresa-larga', visible.length > 6);
+  });
+  document.title = `${visible} | Sistema de Gestión`;
+}
+
 const $ = (sel, root=document) => root.querySelector(sel);
 const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
 const serverNow = () => FV.serverTimestamp();
@@ -1085,6 +1108,8 @@ auth.onAuthStateChanged(async user => {
     currentUser = null; currentRole = null; activeSection = null;
     cleanupActive();
     $('#app').classList.add('hidden');
+    // MEJORA NOMBRE EMPRESA: leer antes de mostrar el inicio de sesión.
+    await loadBusinessConfig();
     $('#loginScreen').classList.remove('hidden');
     initIcons();
     return;
@@ -1101,6 +1126,8 @@ auth.onAuthStateChanged(async user => {
     currentRole = data.rol === 'administrador' ? 'administrador' : 'trabajador';
     $('#userEmail').textContent = data.email || user.email || '';
     $('#userRole').textContent = currentRole;
+    // MEJORA NOMBRE EMPRESA: cargar marca antes de hacer visible el programa.
+    await loadBusinessConfig();
     $('#loginScreen').classList.add('hidden');
     $('#app').classList.remove('hidden');
     renderNav();
@@ -2917,7 +2944,10 @@ async function loadBusinessConfig() {
     businessConfig = snap.exists ? snap.data() : {};
   } catch (err) {
     console.warn('No fue posible leer la configuración comercial.', err);
+    // MEJORA NOMBRE EMPRESA: si falla la lectura, usar la marca predeterminada.
+    businessConfig = {};
   }
+  aplicarNombreEmpresa();
   return businessConfig;
 }
 
@@ -2948,6 +2978,8 @@ function renderConfiguracion() {
 
   addUnsub(db.collection(NEW_COLLECTIONS.config).doc('principal').onSnapshot(doc => {
     businessConfig = doc.exists ? doc.data() : {};
+    // MEJORA NOMBRE EMPRESA: sincroniza el nombre cuando Firestore notifica cambios.
+    aplicarNombreEmpresa();
     fill(businessConfig);
   }, err => showError(err, 'No fue posible cargar la configuración')));
 
@@ -2967,6 +2999,8 @@ function renderConfiguracion() {
     try {
       await db.collection(NEW_COLLECTIONS.config).doc('principal').set(data, {merge:true});
       businessConfig = { ...businessConfig, ...data };
+      // MEJORA NOMBRE EMPRESA: actualizar la interfaz sin recargar tras guardar.
+      aplicarNombreEmpresa();
       $('#businessConfigSaved').classList.add('show');
       setTimeout(() => $('#businessConfigSaved')?.classList.remove('show'), 1500);
       toast('Configuración del negocio guardada');
@@ -3018,7 +3052,8 @@ async function printBusinessInvoice(data, paymentDraft=null) {
   area.innerHTML = `
     <article class="print-invoice">
       <header class="print-invoice-header">
-        <h1>${escapeHtml(businessConfig.nombreEmpresa || 'Factura')}</h1>
+         <!-- MEJORA NOMBRE EMPRESA: el texto de la factura se inserta con textContent. -->
+         <h1 id="printBusinessName"></h1>
         ${businessConfig.identificacion ? `<p><b>Cédula / NIT:</b> ${escapeHtml(businessConfig.identificacion)}</p>` : ''}
         ${businessConfig.direccion ? `<p><b>Dirección:</b> ${escapeHtml(businessConfig.direccion)}</p>` : ''}
         ${businessConfig.telefono ? `<p><b>Teléfono:</b> ${escapeHtml(businessConfig.telefono)}</p>` : ''}
@@ -3033,7 +3068,9 @@ async function printBusinessInvoice(data, paymentDraft=null) {
       <p><b>Forma de pago:</b> ${paymentLabel}</p>
       ${data.notes ? `<p><b>Observaciones:</b> ${escapeHtml(data.notes)}</p>` : ''}
       <footer class="print-footer">Gracias por preferir nuestros servicios.</footer>
-    </article>`;
+     </article>`;
+  // MEJORA NOMBRE EMPRESA: mantiene 'Factura' si no hay nombre configurado.
+  $('#printBusinessName', area).textContent = businessConfig.nombreEmpresa || 'Factura';
   window.print();
 }
 
