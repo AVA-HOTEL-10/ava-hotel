@@ -202,6 +202,26 @@
     .totalizer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-radius:16px; background:var(--surface-2); margin: 16px 0; }
     .totalizer strong { font-size: 20px; }
 
+    /* MEJORA BÚSQUEDA HISTORIALES: utiliza variables y medidas del diseño original. */
+    .history-search-field { flex:1 1 270px; min-width:min(100%,270px); }
+    .history-search-control { position:relative; display:flex; align-items:center; }
+    .history-search-control > .history-search-icon {
+      position:absolute; left:13px; width:18px; height:18px;
+      color:var(--muted); pointer-events:none;
+    }
+    .history-search-control input { padding-left:40px; padding-right:44px; }
+    .history-search-clear {
+      position:absolute; right:6px; top:50%; transform:translateY(-50%);
+      width:32px; height:32px; border:0; border-radius:10px;
+      display:grid; place-items:center; background:transparent; color:var(--muted);
+    }
+    .history-search-clear:hover { background:var(--surface-2); color:var(--text); }
+    .history-search-clear svg { width:16px; height:16px; }
+    .history-search-clear:focus-visible { outline:2px solid var(--primary); outline-offset:1px; }
+    @media (max-width:600px) {
+      .history-search-field { flex:1 1 100%; min-width:100% !important; }
+    }
+
     .suggestions {
       position:absolute; top: calc(100% + 4px); left:0; right:0; z-index:60; background:var(--surface); border:1px solid var(--line);
       border-radius:14px; box-shadow: var(--shadow); max-height:220px; overflow:auto; display:none;
@@ -320,6 +340,75 @@
       .companion-row .btn { width:100%; }
       .companion-summary-item { flex-direction:column; gap:4px; }
     }
+
+
+    /* NUEVAS MEJORAS AVA: impresión, configuración y calendario PMS */
+    .calendar-toolbar { display:flex; align-items:end; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+    .calendar-toolbar .field { min-width:140px; }
+    .calendar-summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+    .calendar-summary .card { padding:14px 16px; box-shadow:none; }
+    .calendar-summary .metric-value { font-size:22px; font-weight:900; margin-top:5px; }
+    .calendar-legend { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin:0 0 14px; color:var(--muted); font-size:12px; }
+    .calendar-legend span { display:inline-flex; align-items:center; gap:6px; }
+    .legend-dot { width:10px; height:10px; border-radius:4px; display:inline-block; }
+    .calendar-scroll { width:100%; overflow:auto; border:1px solid var(--line); border-radius:16px; background:var(--surface); overscroll-behavior-x:contain; }
+    .calendar-grid { --calendar-room-col:176px; --calendar-day-col:94px; display:grid; width:max-content; min-width:100%; position:relative; }
+    .cal-corner, .cal-date-head, .cal-room-label, .cal-days-row { min-height:48px; }
+    .cal-corner { position:sticky; left:0; top:0; z-index:8; display:flex; align-items:center; padding:12px 14px; background:var(--surface-2); border-right:1px solid var(--line); border-bottom:1px solid var(--line); font-size:12px; font-weight:850; color:var(--muted); }
+    .cal-date-head { position:sticky; top:0; z-index:6; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-width:94px; padding:6px 4px; background:var(--surface-2); border-right:1px solid var(--line); border-bottom:1px solid var(--line); font-size:11px; color:var(--muted); }
+    .cal-date-head strong { font-size:16px; color:var(--text); }
+    .cal-date-head.today { background:color-mix(in srgb,var(--primary) 13%,var(--surface)); color:var(--primary); }
+    .cal-date-head.today strong { color:var(--primary); }
+    .cal-date-head.weekend, .cal-cell.weekend { background:color-mix(in srgb,var(--surface-2) 72%,var(--surface)); }
+    .cal-room-label { position:sticky; left:0; z-index:4; display:flex; flex-direction:column; justify-content:center; gap:2px; width:auto; padding:5px 12px; background:var(--surface); border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .cal-room-label strong { font-size:13px; }
+    .cal-room-label small { font-size:10px; color:var(--muted); }
+    .cal-days-row { display:grid; position:relative; min-height:48px; border-bottom:1px solid var(--line); }
+    .cal-cell { min-width:94px; min-height:48px; border-right:1px solid var(--line); cursor:pointer; transition:background .15s ease; }
+    .cal-cell:hover { background:color-mix(in srgb,var(--primary) 8%,var(--surface)); }
+    .cal-cell.today { background:color-mix(in srgb,var(--primary) 5%,var(--surface)); }
+    .cal-cell.selected { background:color-mix(in srgb,var(--primary) 19%,var(--surface)); outline:1px solid var(--primary); outline-offset:-1px; }
+    .cal-reservation { position:absolute; top:7px; height:34px; z-index:3; display:flex; align-items:center; gap:7px; min-width:0; padding:0 9px; overflow:hidden; border:1px solid transparent; border-radius:9px; color:#123; font-size:11px; font-weight:800; text-align:left; white-space:nowrap; cursor:pointer; box-shadow:0 2px 6px rgba(15,23,42,.08); transition:filter .15s ease, transform .15s ease; }
+    .cal-reservation:hover { filter:brightness(.97); transform:translateY(-1px); z-index:5; }
+    .cal-reservation.reserved { background:#dbeafe; border-color:#93c5fd; color:#1e40af; }
+    .cal-reservation.occupied { background:#fee2e2; border-color:#fca5a5; color:#991b1b; }
+    .cal-reservation.cancelled { background:#e5e7eb; border-color:#cbd5e1; color:#475569; }
+    .cal-reservation .cal-bar-text { overflow:hidden; text-overflow:ellipsis; }
+    .cal-reservation .cal-bar-people { flex:0 0 auto; border-radius:999px; background:rgba(255,255,255,.65); padding:2px 5px; font-size:10px; }
+    .cal-reservation.continues::before { content:'‹'; font-size:20px; line-height:1; flex:0 0 auto; }
+    .cal-room-row:last-child .cal-days-row, .cal-room-row:last-child .cal-room-label { border-bottom:0; }
+    .calendar-tooltip { position:relative; }
+    .calendar-empty { padding:26px; color:var(--muted); text-align:center; }
+    .calendar-form-note { padding:10px 12px; border-radius:12px; background:var(--surface-2); color:var(--muted); font-size:12px; }
+    .payment-modal-summary { display:grid; gap:8px; padding:13px; border-radius:14px; background:var(--surface-2); margin:12px 0; }
+    .payment-modal-summary div { display:flex; justify-content:space-between; gap:12px; }
+    .business-config-card { max-width:900px; }
+    .print-area { display:none; }
+    @media (max-width: 860px) {
+      .calendar-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .calendar-grid { --calendar-room-col:138px; --calendar-day-col:86px; }
+      .cal-room-label { padding-left:9px; }
+      .cal-date-head, .cal-cell { min-width:86px; }
+      .calendar-toolbar .field { min-width:calc(50% - 8px); flex:1 1 calc(50% - 8px); }
+      .calendar-toolbar .btn { flex:1 1 auto; }
+      .calendar-modal { width:100%; max-width:none; max-height:calc(100dvh - 20px); overflow:auto; }
+    }
+    @media print {
+      @page { size:auto; margin:12mm; }
+      body * { visibility:hidden !important; }
+      #printArea, #printArea * { visibility:visible !important; }
+      #printArea { display:block !important; position:absolute; inset:0; width:100%; background:#fff; color:#111827; font-family:Arial,sans-serif; }
+      .print-invoice { width:100%; max-width:760px; margin:0 auto; color:#111827; }
+      .print-invoice-header { border-bottom:2px solid #111827; padding-bottom:14px; margin-bottom:18px; }
+      .print-invoice h1 { margin:0 0 5px; font-size:23px; }
+      .print-invoice p { margin:4px 0; font-size:12px; }
+      .print-invoice table { width:100%; min-width:0; border-collapse:collapse; margin:18px 0; }
+      .print-invoice th, .print-invoice td { border-bottom:1px solid #d1d5db; padding:9px 7px; font-size:12px; }
+      .print-invoice th { background:#f3f4f6; color:#111827; }
+      .print-invoice .print-total { text-align:right; font-size:17px; font-weight:800; margin-top:12px; }
+      .print-invoice .print-footer { border-top:1px solid #d1d5db; margin-top:25px; padding-top:12px; text-align:center; font-size:11px; }
+    }
+
   </style>
 </head>
 <body>
@@ -416,6 +505,7 @@ const PAYMENT_METHODS = ['Efectivo', 'Nequi', 'Transferencia', 'Tarjeta'];
 const SECTIONS = [
   { id:'dashboard', label:'Dashboard', icon:'layout-dashboard', roles:['administrador'] },
   { id:'habitaciones', label:'Habitaciones', icon:'bed-double', roles:['administrador'] },
+  { id:'calendario', label:'Calendario', icon:'calendar-days', roles:['administrador'] },
   { id:'clientes', label:'Clientes', icon:'users', roles:['administrador','trabajador'] },
   { id:'registro-huespedes', label:'Registro de Huéspedes', icon:'clipboard-plus', roles:['administrador'] },
   { id:'historial-registros', label:'Historial de Registros', icon:'history', roles:['administrador'] },
@@ -428,7 +518,8 @@ const SECTIONS = [
   { id:'inventario', label:'Inventario', icon:'boxes', roles:['administrador'] },
   { id:'productos', label:'Productos', icon:'package-search', roles:['administrador'] },
   { id:'servicios', label:'Servicios', icon:'concierge-bell', roles:['administrador'] },
-  { id:'cartera', label:'Cartera', icon:'hand-coins', roles:['administrador'] }
+  { id:'cartera', label:'Cartera', icon:'hand-coins', roles:['administrador'] },
+  { id:'configuracion', label:'Configuración', icon:'settings-2', roles:['administrador'] }
 ];
 
 let currentUser = null;
@@ -438,6 +529,14 @@ let activeUnsubs = [];
 let activeIntervals = [];
 let chartInstances = {};
 let filterUnlocked = {};
+let businessConfig = {};
+let calendarArrivalDraft = null;
+const NEW_COLLECTIONS = Object.freeze({
+  config:'nuevo_configuracion_negocio',
+  payments:'nuevo_pagos',
+  guestDetails:'nuevo_detalles_huespedes',
+  reservations:'nuevo_reservas_calendario'
+});
 
 /* =========================
    3. UTILIDADES GENERALES
@@ -473,14 +572,38 @@ function safeNumber(value) {
 }
 
 function localDateInput(date = new Date()) {
-  const d = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-  return d.toISOString().slice(0,10);
+  // Las fechas operativas se calculan en la zona horaria de Colombia.
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(date);
+  const get = type => parts.find(part => part.type === type)?.value || '00';
+  return `${get('year')}-${get('month')}-${get('day')}`;
 }
 
 function localDateTime(date = new Date()) {
   return new Intl.DateTimeFormat('es-CO', {
-    dateStyle: 'medium', timeStyle: 'short'
+    timeZone: 'America/Bogota', dateStyle: 'medium', timeStyle: 'short'
   }).format(date);
+}
+
+// Utilidades de calendario que trabajan con fechas AAAA-MM-DD sin conversiones UTC accidentales.
+function addDaysISO(value, amount) {
+  const [year, month, day] = String(value).split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day + amount, 12));
+  return `${date.getUTCFullYear()}-${String(date.getUTCMonth()+1).padStart(2,'0')}-${String(date.getUTCDate()).padStart(2,'0')}`;
+}
+function diffDaysISO(start, end) {
+  const a = String(start).split('-').map(Number);
+  const b = String(end).split('-').map(Number);
+  return Math.round((Date.UTC(b[0],b[1]-1,b[2]) - Date.UTC(a[0],a[1]-1,a[2])) / 86400000);
+}
+function dateFromISO(value) {
+  const [year, month, day] = String(value).split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
+}
+function formatISODate(value, options={ day:'numeric', month:'short' }) {
+  if (!value) return '-';
+  return new Intl.DateTimeFormat('es-CO', { timeZone:'America/Bogota', ...options }).format(dateFromISO(value));
 }
 
 function normalizeDocId(text) {
@@ -503,8 +626,10 @@ function getDocDate(data) {
 function inDateRange(data, start, end) {
   const d = getDocDate(data);
   if (!d || Number.isNaN(d.getTime())) return false;
-  const from = new Date(start + 'T00:00:00');
-  const to = new Date(end + 'T23:59:59.999');
+  const [sy,sm,sd] = String(start).split('-').map(Number);
+  const nextEnd = addDaysISO(end, 1).split('-').map(Number);
+  const from = new Date(Date.UTC(sy, sm-1, sd, 5, 0, 0));
+  const to = new Date(Date.UTC(nextEnd[0], nextEnd[1]-1, nextEnd[2], 5, 0, 0) - 1);
   return d >= from && d <= to;
 }
 
@@ -619,6 +744,55 @@ function renderDateToolbar(sectionId, withType=false) {
       ${withType ? `<div class="field"><label>Tipo de producto</label><select id="filterType"><option value="">Todos</option>${PRODUCT_TYPES.map(t=>`<option>${t}</option>`).join('')}</select></div>` : ''}
       <button class="btn btn-soft" type="button" id="resetToday"><i data-lucide="calendar-days"></i> Hoy</button>
     </div>`;
+}
+
+/* MEJORA BÚSQUEDA HISTORIALES: controles independientes y filtrado local, sin consultas nuevas. */
+function renderHistorySearch(id) {
+  return `<div class="field history-search-field">
+    <label for="${id}">Buscar en este período</label>
+    <div class="history-search-control">
+      <i class="history-search-icon" data-lucide="search" aria-hidden="true"></i>
+      <input id="${id}" type="text" inputmode="search" autocomplete="off"
+        placeholder="Buscar por descripción o valor..." />
+      <button type="button" class="history-search-clear hidden" data-clear-history-search="${id}"
+        aria-label="Limpiar búsqueda" title="Limpiar búsqueda"><i data-lucide="x"></i></button>
+    </div>
+  </div>`;
+}
+
+/* MEJORA BÚSQUEDA HISTORIALES: se ejecuta solo sobre registros ya cargados en memoria. */
+function matchesHistorySearch(record, query, values) {
+  const search = normalizeSearchText(query);
+  if (!search) return true;
+  if (normalizeSearchText(record.descripcion || '').includes(search)) return true;
+  // Puntos, comas, $, espacios y otros separadores se ignoran al buscar montos.
+  if (!/^[\d\s.,$]+$/.test(query)) return false;
+  const wanted = query.replace(/\D/g, '');
+  return !!wanted && values.some(value =>
+    String(safeNumber(value)).replace(/\D/g, '').includes(wanted));
+}
+
+/* MEJORA BÚSQUEDA HISTORIALES: debounce de 250 ms; la X restaura el filtro de fecha. */
+function bindHistorySearch(id, onApply) {
+  const input = document.getElementById(id);
+  const clear = document.querySelector(`[data-clear-history-search="${id}"]`);
+  if (!input || !clear) { console.error('No se encontró el buscador:', id); return; }
+  let timer = null;
+  const refreshClear = () => clear.classList.toggle('hidden', !input.value);
+  input.addEventListener('input', () => {
+    refreshClear();
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (document.getElementById(id) === input) onApply();
+    }, 250);
+  });
+  clear.addEventListener('click', () => {
+    clearTimeout(timer);
+    input.value = '';
+    refreshClear();
+    onApply();
+    input.focus();
+  });
 }
 
 function bindDateFilterGuard(sectionId, onApply) {
@@ -977,15 +1151,18 @@ function renderHistorialCompras() {
   let purchases = [];
   setContent(`
     ${sectionIntro('Historial de Compras', 'Consulta, filtra y elimina compras registradas.')}
-    <div class="card">${renderDateToolbar('historial-compras', true)}<div class="totalizer"><span>Total filtrado</span><strong id="totalCompras">${money(0)}</strong></div><div id="comprasTable"></div></div>
+    <div class="card">${renderDateToolbar('historial-compras', true)}<div class="toolbar">${renderHistorySearch('comprasHistorySearch')}</div><div class="totalizer"><span>Total filtrado</span><strong id="totalCompras">${money(0)}</strong></div><div id="comprasTable"></div></div>
   `);
   const render = () => {
     const start = $('#filterStart').value;
     const end = $('#filterEnd').value;
     const type = $('#filterType').value;
-    const filtered = purchases.filter(p => inDateRange(p,start,end) && (!type || p.tipoProducto === type));
+    // MEJORA BÚSQUEDA HISTORIALES: primero fecha/tipo, después texto o valor.
+    const dateFiltered = purchases.filter(p => inDateRange(p,start,end) && (!type || p.tipoProducto === type));
+    const search = $('#comprasHistorySearch').value;
+    const filtered = dateFiltered.filter(p => matchesHistorySearch(p, search, [p.valorTotal, p.valorUnitario]));
     $('#totalCompras').textContent = money(filtered.reduce((s,p)=>s+safeNumber(p.valorTotal),0));
-    if (!filtered.length) { $('#comprasTable').innerHTML = emptyState(); initIcons(); return; }
+    if (!filtered.length) { $('#comprasTable').innerHTML = emptyState(search.trim() ? 'No se encontraron resultados para tu búsqueda en este período.' : 'No hay registros para mostrar.'); initIcons(); return; }
     $('#comprasTable').innerHTML = `<div class="table-wrap"><table>
       <thead><tr><th>Fecha</th><th>N°</th><th>Tipo</th><th>Descripción</th><th>Cant.</th><th>Unidad</th><th>Total</th><th>Unitario</th><th></th></tr></thead>
       <tbody>${filtered.map(p=>`
@@ -1014,6 +1191,8 @@ function renderHistorialCompras() {
     }));
     initIcons();
   };
+  // MEJORA BÚSQUEDA HISTORIALES: ambas entradas redibujan el mismo conjunto filtrado.
+  bindHistorySearch('comprasHistorySearch', render);
   bindDateFilterGuard('historial-compras', render);
   addUnsub(db.collection('compras').orderBy('createdAt','desc').onSnapshot(snap => {
     purchases = snap.docs.map(doc => ({ id:doc.id, ...doc.data() }));
@@ -1223,11 +1402,14 @@ function renderIngresoGastos() {
    ========================= */
 function renderHistorialGastos() {
   let gastos = [];
-  setContent(`${sectionIntro('Historial de Gastos', 'Filtra y administra gastos registrados.')}<div class="card">${renderDateToolbar('historial-gastos')}<div class="totalizer"><span>Total gastos filtrados</span><strong id="totalGastos">${money(0)}</strong></div><div id="gastosTable"></div></div>`);
+  setContent(`${sectionIntro('Historial de Gastos', 'Filtra y administra gastos registrados.')}<div class="card">${renderDateToolbar('historial-gastos')}<div class="toolbar">${renderHistorySearch('gastosHistorySearch')}</div><div class="totalizer"><span>Total gastos filtrados</span><strong id="totalGastos">${money(0)}</strong></div><div id="gastosTable"></div></div>`);
   const render = () => {
-    const filtered = gastos.filter(g => inDateRange(g, $('#filterStart').value, $('#filterEnd').value));
+    // MEJORA BÚSQUEDA HISTORIALES: la fecha se filtra antes de la búsqueda local.
+    const dateFiltered = gastos.filter(g => inDateRange(g, $('#filterStart').value, $('#filterEnd').value));
+    const search = $('#gastosHistorySearch').value;
+    const filtered = dateFiltered.filter(g => matchesHistorySearch(g, search, [g.valor]));
     $('#totalGastos').textContent = money(filtered.reduce((s,g)=>s+safeNumber(g.valor),0));
-    if (!filtered.length) { $('#gastosTable').innerHTML = emptyState(); initIcons(); return; }
+    if (!filtered.length) { $('#gastosTable').innerHTML = emptyState(search.trim() ? 'No se encontraron resultados para tu búsqueda en este período.' : 'No hay registros para mostrar.'); initIcons(); return; }
     $('#gastosTable').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Descripción</th><th>Valor</th><th></th></tr></thead><tbody>
       ${filtered.map(g=>`<tr><td>${localDateTime(getDocDate(g)||new Date())}</td><td>${escapeHtml(g.descripcion)}</td><td class="amount">${money(g.valor)}</td><td><button class="btn btn-danger btn-sm" data-delete-expense="${g.id}" type="button"><i data-lucide="trash-2"></i> Eliminar</button></td></tr>`).join('')}
     </tbody></table></div>`;
@@ -1238,6 +1420,8 @@ function renderHistorialGastos() {
     }));
     initIcons();
   };
+  // MEJORA BÚSQUEDA HISTORIALES: cada sección mantiene su propio texto.
+  bindHistorySearch('gastosHistorySearch', render);
   bindDateFilterGuard('historial-gastos', render);
   addUnsub(db.collection('gastos').orderBy('createdAt','desc').onSnapshot(snap => { gastos = snap.docs.map(doc => ({id:doc.id,...doc.data()})); render(); }));
 }
@@ -1357,11 +1541,9 @@ function renderFacturacion() {
         <div class="field"><label>Cantidad</label><input id="invoiceQty" type="number" min="0" step="0.01" /></div>
         <div class="field"><label>PVP Unitario</label><input id="invoicePvp" readonly /></div>
         <div class="field"><label>Total ítem</label><input id="invoiceItemTotal" readonly /></div>
-        <div class="field"><label>Forma de Pago</label><select id="invoicePayment1">${PAYMENT_METHODS.map(p=>`<option>${p}</option>`).join('')}</select></div>
         <div class="field"><label>Monto Recibido</label><input id="invoiceReceived1" type="number" min="0" step="0.01" placeholder="Vacío = cartera" /></div>
-        <div class="field"><label>Pago Dividido</label><label class="pill" style="justify-content:center"><input id="invoiceSplit" type="checkbox" style="width:auto" /> Activar segundo pago</label></div>
-        <div class="field split-invoice hidden"><label>Segundo método</label><select id="invoicePayment2">${PAYMENT_METHODS.map(p=>`<option>${p}</option>`).join('')}</select></div>
-        <div class="field split-invoice hidden"><label>Monto segundo método</label><input id="invoiceReceived2" type="number" min="0" step="0.01" /></div>
+        <div class="field"><label>Pago dividido</label><label class="pill" style="justify-content:center"><input id="invoiceSplit" type="checkbox" style="width:auto" /> Activar segundo pago</label></div>
+        <div class="field split-invoice hidden"><label>Segundo monto recibido</label><input id="invoiceReceived2" type="number" min="0" step="0.01" /></div>
         <div class="field"><label>Fecha y Hora</label><input class="live-now" readonly /></div>
         <div class="field"><label>Valor a Devolver / Pendiente</label><input id="invoiceChange" readonly /></div>
       </div>
@@ -1380,128 +1562,125 @@ function renderFacturacion() {
 
   function mergeInvoiceProducts() {
     products = inventoryProducts.map(x => ({
-      ...x, nombre: x.descripcion, pvp: safeNumber(productPvpMap[x.id]?.pvp), costoUnitario: safeNumber(x.costoUnitario)
+      ...x, nombre:x.descripcion, pvp:safeNumber(productPvpMap[x.id]?.pvp), costoUnitario:safeNumber(x.costoUnitario)
     }));
   }
-
-  function saleTotal() { return items.reduce((s,it)=>s + safeNumber(it.total), 0); }
+  function saleTotal() { return items.reduce((s,it)=>s+safeNumber(it.total),0); }
   function updateMoneyFields() {
-    const qty = safeNumber($('#invoiceQty').value);
-    const pvp = safeNumber($('#invoicePvp').value);
-    $('#invoiceItemTotal').value = qty > 0 && pvp >= 0 ? (qty*pvp).toFixed(2) : '';
-    const received1Raw = $('#invoiceReceived1').value;
-    const received1 = received1Raw === '' ? 0 : safeNumber(received1Raw);
-    const received2 = $('#invoiceSplit').checked ? safeNumber($('#invoiceReceived2').value) : 0;
-    const diff = received1 + received2 - saleTotal();
-    $('#invoiceChange').value = diff >= 0 ? `Devuelve ${money(diff)}` : `Pendiente ${money(Math.abs(diff))}`;
+    const qty=safeNumber($('#invoiceQty').value);
+    const pvp=safeNumber($('#invoicePvp').value);
+    $('#invoiceItemTotal').value=qty>0&&pvp>=0?(qty*pvp).toFixed(2):'';
+    const received1=$('#invoiceReceived1').value===''?0:safeNumber($('#invoiceReceived1').value);
+    const received2=$('#invoiceSplit').checked?safeNumber($('#invoiceReceived2').value):0;
+    const diff=received1+received2-saleTotal();
+    $('#invoiceChange').value=diff>=0?`Devuelve ${money(diff)}`:`Pendiente ${money(Math.abs(diff))}`;
   }
-  ['invoiceQty','invoiceReceived1','invoiceReceived2'].forEach(id => $('#' + id).addEventListener('input', updateMoneyFields));
-  $('#invoiceSplit').addEventListener('change', () => { $$('.split-invoice').forEach(el=>el.classList.toggle('hidden', !$('#invoiceSplit').checked)); updateMoneyFields(); });
+  ['invoiceQty','invoiceReceived1','invoiceReceived2'].forEach(id=>$('#'+id).addEventListener('input',updateMoneyFields));
+  $('#invoiceSplit').addEventListener('change',()=>{$$('.split-invoice').forEach(el=>el.classList.toggle('hidden',!$('#invoiceSplit').checked));updateMoneyFields();});
 
   function renderItems() {
-    $('#invoiceTotal').textContent = money(saleTotal());
+    $('#invoiceTotal').textContent=money(saleTotal());
     updateMoneyFields();
-    if (!items.length) { $('#invoiceItemsTable').innerHTML = emptyState('Agrega productos a la factura.'); initIcons(); return; }
-    $('#invoiceItemsTable').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Producto</th><th>Cantidad</th><th>PVP</th><th>Total</th><th></th></tr></thead><tbody>
+    if(!items.length){$('#invoiceItemsTable').innerHTML=emptyState('Agrega productos a la factura.');initIcons();return;}
+    $('#invoiceItemsTable').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Producto</th><th>Cantidad</th><th>PVP</th><th>Total</th><th></th></tr></thead><tbody>
       ${items.map((it,idx)=>`<tr><td>${escapeHtml(it.descripcion)}</td><td>${it.cantidad}</td><td>${money(it.pvpUnitario)}</td><td class="amount">${money(it.total)}</td><td><button class="btn btn-danger btn-sm" data-remove-invoice-item="${idx}" type="button"><i data-lucide="trash-2"></i> Eliminar</button></td></tr>`).join('')}
     </tbody></table></div>`;
-    $$('[data-remove-invoice-item]').forEach(btn => btn.addEventListener('click', () => { items.splice(Number(btn.dataset.removeInvoiceItem),1); renderItems(); }));
+    $$('[data-remove-invoice-item]').forEach(btn=>btn.addEventListener('click',()=>{items.splice(Number(btn.dataset.removeInvoiceItem),1);renderItems();}));
     initIcons();
   }
-  function clearProductForm() { selectedProduct=null; $('#invoiceProduct').value=''; $('#invoiceQty').value=''; $('#invoicePvp').value=''; $('#invoiceItemTotal').value=''; }
+  function clearProductForm(){selectedProduct=null;$('#invoiceProduct').value='';$('#invoiceQty').value='';$('#invoicePvp').value='';$('#invoiceItemTotal').value='';}
 
-  bindAutocomplete($('#invoiceClient'), $('#clientSuggest'), () => clients, x => x.nombre || '', c => { selectedClient = c; $('#invoiceClient').value = c.nombre; });
-  bindAutocomplete($('#invoiceProduct'), $('#productSuggest'), () => products, x => x.descripcion || x.nombre || '', p => {
-    selectedProduct = p;
-    $('#invoiceProduct').value = p.descripcion || p.nombre;
-    $('#invoicePvp').value = safeNumber(p.pvp).toFixed(2);
-    updateMoneyFields();
+  bindAutocomplete($('#invoiceClient'),$('#clientSuggest'),()=>clients,x=>x.nombre||'',c=>{selectedClient=c;$('#invoiceClient').value=c.nombre;});
+  bindAutocomplete($('#invoiceProduct'),$('#productSuggest'),()=>products,x=>x.descripcion||x.nombre||'',product=>{
+    selectedProduct=product;$('#invoiceProduct').value=product.descripcion||product.nombre;$('#invoicePvp').value=safeNumber(product.pvp).toFixed(2);updateMoneyFields();
+  });
+  $('#addInvoiceItem').addEventListener('click',()=>{
+    const desc=$('#invoiceProduct').value.trim();
+    const product=selectedProduct||products.find(x=>(x.descripcion||x.nombre||'').toLowerCase()===desc.toLowerCase());
+    const qty=safeNumber($('#invoiceQty').value);
+    const pvp=safeNumber($('#invoicePvp').value);
+    if(!product||!desc||qty<=0||pvp<=0){toast('Selecciona producto, cantidad y PVP válido.','error');return;}
+    items.push({productId:product.id,descripcion:product.descripcion||product.nombre,cantidad:qty,pvpUnitario:pvp,costoUnitario:safeNumber(product.costoUnitario),total:qty*pvp,tipoProducto:'Producto Venta'});
+    clearProductForm();renderItems();
   });
 
-  $('#addInvoiceItem').addEventListener('click', () => {
-    const desc = $('#invoiceProduct').value.trim();
-    const p = selectedProduct || products.find(x => (x.descripcion || x.nombre || '').toLowerCase() === desc.toLowerCase());
-    const qty = safeNumber($('#invoiceQty').value);
-    const pvp = safeNumber($('#invoicePvp').value);
-    if (!p || !desc || qty <= 0 || pvp <= 0) { toast('Selecciona producto, cantidad y PVP válido.', 'error'); return; }
-    items.push({
-      productId: p.id, descripcion: p.descripcion || p.nombre, cantidad: qty,
-      pvpUnitario: pvp, costoUnitario: safeNumber(p.costoUnitario), total: qty * pvp,
-      tipoProducto: 'Producto Venta'
-    });
-    clearProductForm();
-    renderItems();
-  });
-
-  $('#saveInvoice').addEventListener('click', async () => {
-    if (!items.length) { toast('No hay ítems para guardar.', 'error'); return; }
-    try {
-      const total = saleTotal();
-      const received1Empty = $('#invoiceReceived1').value === '';
-      const amount1 = received1Empty ? 0 : safeNumber($('#invoiceReceived1').value);
-      const amount2 = $('#invoiceSplit').checked ? safeNumber($('#invoiceReceived2').value) : 0;
-      const totalReceived = amount1 + amount2;
-      const paid = Math.min(totalReceived, total);
-      const debt = Math.max(total - totalReceived, 0);
-      const payments = getPaymentDistribution($('#invoicePayment1').value, amount1, $('#invoiceSplit').checked, $('#invoicePayment2').value, amount2);
-      const clienteNombre = $('#invoiceClient').value.trim() || 'General';
-      const facturaNumero = nextInvoice;
-      const batch = db.batch();
-      const invoiceRef = db.collection('facturas').doc();
-
-      batch.set(invoiceRef, {
-        facturaNumero, clienteNombre, clienteId: selectedClient?.id || null, items,
-        totalFactura: total, totalRecibido: totalReceived, totalPagado: paid, saldoPendiente: debt,
-        formaPago: $('#invoicePayment1').value, pagoDividido: $('#invoiceSplit').checked, pagos: payments,
-        fecha: serverNow(), createdAt: serverNow(), creadoPor: currentUser.email
+  $('#saveInvoice').addEventListener('click',async()=>{
+    if(!items.length){toast('No hay ítems para guardar.','error');return;}
+    const savedItems=items.map(item=>({...item}));
+    try{
+      const total=saleTotal();
+      const received1Empty=$('#invoiceReceived1').value==='';
+      const amount1=received1Empty?0:safeNumber($('#invoiceReceived1').value);
+      const splitPayment=$('#invoiceSplit').checked;
+      const amount2=splitPayment?safeNumber($('#invoiceReceived2').value):0;
+      if(amount1<0||amount2<0){toast('Los montos recibidos no pueden ser negativos.','error');return;}
+      const totalReceived=amount1+amount2;
+      const paid=Math.min(totalReceived,total);
+      const debt=Math.max(total-totalReceived,0);
+      const clienteNombre=$('#invoiceClient').value.trim()||'General';
+      const facturaNumero=nextInvoice;
+      const batch=db.batch();
+      const invoiceRef=db.collection('facturas').doc();
+      const saleRef=db.collection('ventas').doc();
+      const paymentRef=db.collection(NEW_COLLECTIONS.payments).doc(paymentDocId('factura',invoiceRef.id));
+      // Se conserva la estructura original de Facturas; los métodos se completan en la colección nueva.
+      batch.set(invoiceRef,{
+        facturaNumero,clienteNombre,clienteId:selectedClient?.id||null,items:savedItems,
+        totalFactura:total,totalRecibido,totalPagado:paid,saldoPendiente:debt,
+        formaPago:'',pagoDividido:false,pagos:[],
+        fecha:serverNow(),createdAt:serverNow(),creadoPor:currentUser.email
       });
-
-      items.forEach(it => {
-        const invRef = db.collection('inventario').doc(it.productId);
-        batch.set(invRef, { stock: FV.increment(-safeNumber(it.cantidad)), updatedAt: serverNow() }, { merge:true });
+      // Se crea el movimiento de venta incluso si el pago queda pendiente, para poder recuperarlo desde el historial.
+      batch.set(saleRef,{
+        facturaNumero,facturaId:invoiceRef.id,clienteNombre,clienteId:selectedClient?.id||null,items:savedItems,
+        totalFactura:total,totalPagado:paid,valor:paid,saldoPendiente:debt,
+        formaPago:'',pagoDividido:false,pagos:[],
+        fecha:serverNow(),createdAt:serverNow(),origen:'facturacion',creadoPor:currentUser.email
       });
-
-      if (paid > 0) {
-        const saleRef = db.collection('ventas').doc();
-        batch.set(saleRef, {
-          facturaNumero, facturaId: invoiceRef.id, clienteNombre, clienteId: selectedClient?.id || null, items,
-          totalFactura: total, totalPagado: paid, valor: paid, saldoPendiente: debt,
-          formaPago: $('#invoicePayment1').value, pagoDividido: $('#invoiceSplit').checked, pagos: payments,
-          fecha: serverNow(), createdAt: serverNow(), origen:'facturacion', creadoPor: currentUser.email
+      savedItems.forEach(item=>{
+        const invRef=db.collection('inventario').doc(item.productId);
+        batch.set(invRef,{stock:FV.increment(-safeNumber(item.cantidad)),updatedAt:serverNow()},{merge:true});
+      });
+      if(debt>0||totalReceived<=0){
+        const debtRef=db.collection('cartera').doc();
+        batch.set(debtRef,{
+          clienteNombre,clienteId:selectedClient?.id||null,cedula:selectedClient?.cedula||'',
+          descripcion:savedItems.map(i=>`${i.descripcion} x${i.cantidad}`).join(', '),
+          valorPendiente:debt>0?debt:total,valorOriginal:total,origen:'facturacion',facturaNumero,facturaId:invoiceRef.id,
+          items:savedItems,fecha:serverNow(),createdAt:serverNow()
         });
       }
-      if (debt > 0 || totalReceived <= 0) {
-        const debtRef = db.collection('cartera').doc();
-        batch.set(debtRef, {
-          clienteNombre, clienteId: selectedClient?.id || null, cedula: selectedClient?.cedula || '',
-          descripcion: items.map(i => `${i.descripcion} x${i.cantidad}`).join(', '),
-          valorPendiente: debt > 0 ? debt : total, valorOriginal: total, origen:'facturacion', facturaNumero, facturaId: invoiceRef.id,
-          items, fecha: serverNow(), createdAt: serverNow()
-        });
-      }
+      const pendingMeta={
+        tipoRegistro:'factura',registroId:invoiceRef.id,facturaId:invoiceRef.id,ventaId:saleRef.id,
+        estado:'pendiente',formaPago:'',pagoDividido:splitPayment,pagos:[],
+        montoRecibido:totalReceived,montoPrimero:amount1,montoSegundo:amount2,saldoPendiente:debt,
+        createdAt:serverNow(),updatedAt:serverNow()
+      };
       await batch.commit();
-      toast('Venta registrada');
-      items = []; selectedClient = { nombre:'General', id:null };
-      $('#invoiceClient').value='General'; $('#invoiceReceived1').value=''; $('#invoiceReceived2').value=''; $('#invoiceSplit').checked=false; $$('.split-invoice').forEach(el=>el.classList.add('hidden'));
+      let paymentSaved=true;
+      try { await paymentRef.set(pendingMeta); } catch(paymentError) { paymentSaved=false; console.error('La venta quedó guardada, pero no se pudo crear el pago pendiente.',paymentError); }
+      toast(paymentSaved?'Venta guardada. Confirma la forma de pago.':'Venta guardada; no se pudo guardar el pago pendiente. Revisa los permisos de Firestore.');
+      const savedInvoiceNumber=facturaNumero;
+      items=[];selectedClient={nombre:'General',id:null};
+      $('#invoiceClient').value='General';$('#invoiceReceived1').value='';$('#invoiceReceived2').value='';$('#invoiceSplit').checked=false;
+      $$('.split-invoice').forEach(el=>el.classList.add('hidden'));
       renderItems();
-    } catch(err) { showError(err, 'No fue posible guardar la venta'); }
+      openPaymentModal({
+        type:'factura',recordId:invoiceRef.id,total,amount1,amount2,split:splitPayment,
+        clientName:clienteNombre,documentNumber:savedInvoiceNumber,dateLabel:localDateTime(new Date()),
+        items:savedItems,balance:debt,existingMeta:pendingMeta,persistenceWarning:!paymentSaved
+      });
+    }catch(err){showError(err,'No fue posible guardar la venta');}
   });
 
-  addUnsub(db.collection('clientes').onSnapshot(snap => { clients = snap.docs.map(doc => ({id:doc.id,...doc.data()})); }));
-  addUnsub(db.collection('facturas').onSnapshot(snap => {
-    const nums = snap.docs.map(d => safeNumber(d.data().facturaNumero));
-    nextInvoice = (nums.length ? Math.max(...nums) : 0) + 1;
-    $('#invoiceNumber').value = nextInvoice;
+  addUnsub(db.collection('clientes').onSnapshot(snap=>{clients=snap.docs.map(doc=>({id:doc.id,...doc.data()}));}));
+  addUnsub(db.collection('facturas').onSnapshot(snap=>{
+    const nums=snap.docs.map(doc=>safeNumber(doc.data().facturaNumero));
+    nextInvoice=(nums.length?Math.max(...nums):0)+1;
+    $('#invoiceNumber').value=nextInvoice;
   }));
-  addUnsub(db.collection('inventario').onSnapshot(invSnap => {
-    inventoryProducts = invSnap.docs.map(doc => ({id:doc.id,...doc.data()})).filter(x => x.tipoProducto === 'Producto Venta');
-    mergeInvoiceProducts();
-  }));
-  addUnsub(db.collection('productos').onSnapshot(prodSnap => {
-    productPvpMap = {};
-    prodSnap.forEach(doc => productPvpMap[doc.id] = doc.data());
-    mergeInvoiceProducts();
-  }));
+  addUnsub(db.collection('inventario').onSnapshot(snap=>{inventoryProducts=snap.docs.map(doc=>({id:doc.id,...doc.data()})).filter(x=>x.tipoProducto==='Producto Venta');mergeInvoiceProducts();}));
+  addUnsub(db.collection('productos').onSnapshot(snap=>{productPvpMap={};snap.forEach(doc=>productPvpMap[doc.id]=doc.data());mergeInvoiceProducts();}));
   renderItems();
 }
 
@@ -1509,28 +1688,48 @@ function renderFacturacion() {
    13. SECCIÓN: VENTAS
    ========================= */
 function renderVentas() {
-  let ventas = [];
+  let ventas=[];
+  let paymentMap={};
   setContent(`${sectionIntro('Ventas', 'Ventas y abonos registrados por facturación.')}<div class="card">${renderDateToolbar('ventas')}<div class="totalizer"><span>Total ventas filtradas</span><strong id="totalVentas">${money(0)}</strong></div><div id="ventasTable"></div></div>`);
-  const render = () => {
-    const filtered = ventas.filter(v => inDateRange(v, $('#filterStart').value, $('#filterEnd').value));
-    $('#totalVentas').textContent = money(filtered.reduce((s,v)=>s+safeNumber(v.valor || v.totalPagado),0));
-    if (!filtered.length) { $('#ventasTable').innerHTML = emptyState(); initIcons(); return; }
-    $('#ventasTable').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Factura</th><th>Cliente</th><th>Descripción</th><th>Pago</th><th>Valor</th><th></th></tr></thead><tbody>
-      ${filtered.map(v=>`<tr><td>${localDateTime(getDocDate(v)||new Date())}</td><td>${v.facturaNumero || (v.tipo === 'abono' ? 'Abono' : '-')}</td><td>${escapeHtml(v.clienteNombre || 'General')}</td><td>${escapeHtml(v.descripcion || (v.items||[]).map(i=>i.descripcion).join(', '))}</td><td>${escapeHtml((v.pagos||[]).map(p=>`${p.metodo}: ${money(p.monto)}`).join(' · ') || v.formaPago || '-')}</td><td class="amount">${money(v.valor || v.totalPagado)}</td><td><button class="btn btn-danger btn-sm" data-delete-sale="${v.id}" type="button"><i data-lucide="trash-2"></i> Eliminar</button></td></tr>`).join('')}
+  const render=()=>{
+    const filtered=ventas.filter(v=>inDateRange(v,$('#filterStart').value,$('#filterEnd').value));
+    $('#totalVentas').textContent=money(filtered.reduce((sum,v)=>sum+safeNumber(v.valor||v.totalPagado),0));
+    if(!filtered.length){$('#ventasTable').innerHTML=emptyState();initIcons();return;}
+    $('#ventasTable').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Factura</th><th>Cliente</th><th>Descripción</th><th>Pago</th><th>Valor</th><th>Acciones</th></tr></thead><tbody>
+      ${filtered.map(v=>{
+        const meta=getPaymentMeta('factura',v.facturaId,paymentMap);
+        const pending=meta?meta.estado!=='confirmado':(!v.formaPago&&!(v.pagos||[]).length&&!!v.facturaId);
+        const description=v.descripcion||(v.items||[]).map(i=>i.descripcion).join(', ');
+        return `<tr><td>${localDateTime(getDocDate(v)||new Date())}</td><td>${v.facturaNumero||(v.tipo==='abono'?'Abono':'-')}</td><td>${escapeHtml(v.clienteNombre||'General')}</td><td>${escapeHtml(description||'-')}</td><td>${escapeHtml(paymentTextForRecord(v,'ventas',paymentMap))}</td><td class="amount">${money(v.valor||v.totalPagado)}</td><td><div style="display:flex;gap:7px;flex-wrap:wrap">${pending?`<button class="btn btn-primary btn-sm" data-complete-invoice-payment="${v.facturaId}" type="button"><i data-lucide="credit-card"></i> Completar pago</button>`:''}<button class="btn btn-danger btn-sm" data-delete-sale="${v.id}" type="button"><i data-lucide="trash-2"></i> Eliminar</button></div></td></tr>`;
+      }).join('')}
     </tbody></table></div>`;
-    $$('[data-delete-sale]').forEach(btn => btn.addEventListener('click', async () => {
-      const sale = ventas.find(v => v.id === btn.dataset.deleteSale);
-      if (!sale || !confirmPassword()) { toast('Contraseña incorrecta.', 'error'); return; }
-      try {
+    $$('[data-complete-invoice-payment]').forEach(btn=>btn.addEventListener('click',()=>{
+      const sale=ventas.find(v=>v.facturaId===btn.dataset.completeInvoicePayment);
+      if(!sale)return;
+      const meta=getPaymentMeta('factura',sale.facturaId,paymentMap);
+      openPaymentModal({
+        type:'factura',recordId:sale.facturaId,total:sale.totalFactura||0,
+        amount1:meta?.montoPrimero??meta?.montoRecibido??sale.totalPagado??0,
+        amount2:meta?.montoSegundo??0,split:meta?.pagoDividido||false,
+        clientName:sale.clienteNombre||'General',documentNumber:sale.facturaNumero||'-',
+        dateLabel:localDateTime(getDocDate(sale)||new Date()),items:sale.items||[],
+        balance:sale.saldoPendiente||0,existingMeta:meta
+      });
+    }));
+    $$('[data-delete-sale]').forEach(btn=>btn.addEventListener('click',async()=>{
+      const sale=ventas.find(v=>v.id===btn.dataset.deleteSale);
+      if(!sale||!confirmPassword()){toast('Contraseña incorrecta.','error');return;}
+      try{
         await db.collection('ventas').doc(sale.id).delete();
-        if (!sale.isAbono && Array.isArray(sale.items)) await restoreInventoryFromItems(sale.items, 1);
+        if(!sale.isAbono&&Array.isArray(sale.items))await restoreInventoryFromItems(sale.items,1);
         toast('Venta eliminada');
-      } catch(err) { showError(err, 'No fue posible eliminar'); }
+      }catch(err){showError(err,'No fue posible eliminar');}
     }));
     initIcons();
   };
-  bindDateFilterGuard('ventas', render);
-  addUnsub(db.collection('ventas').orderBy('createdAt','desc').onSnapshot(snap => { ventas = snap.docs.map(doc => ({id:doc.id,...doc.data()})); render(); }));
+  bindDateFilterGuard('ventas',render);
+  addUnsub(db.collection('ventas').orderBy('createdAt','desc').onSnapshot(snap=>{ventas=snap.docs.map(doc=>({id:doc.id,...doc.data()}));render();}));
+  addUnsub(db.collection(NEW_COLLECTIONS.payments).onSnapshot(snap=>{paymentMap=paymentMapFromDocs(snap.docs);render();}));
 }
 
 /* =========================
@@ -1970,10 +2169,10 @@ async function openRoomPanel(room) {
    ========================= */
 // [MEJORA #3 - INICIO]
 function renderRegistroHuespedes() {
-  let clients = [];
-  let services = [];
-  let rooms = [];
-  let selectedClient = null;
+  let clients=[];
+  let services=[];
+  let rooms=[];
+  let selectedClient=null;
 
   setContent(`
     ${sectionIntro('Registro de Huéspedes', 'Registra estadías y servicios adicionales, con habitación solo cuando corresponda.')}
@@ -1981,275 +2180,276 @@ function renderRegistroHuespedes() {
       <div class="form-grid">
         <div class="field"><label>Nombre</label><input id="guestName" autocomplete="off" /><div id="guestSuggest" class="suggestions"></div></div>
         <div class="field"><label>Cédula</label><input id="guestCedula" /></div>
+        <div class="field"><label>Teléfono</label><input id="guestPhone" type="tel" /></div>
         <div class="field"><label>Servicio</label><select id="guestService"><option value="">Selecciona...</option></select></div>
         <div class="field" id="guestRoomField"><label>Habitación</label><select id="guestRoom"><option value="">Selecciona...</option></select></div>
         <div class="field"><label>Fecha y Hora</label><input class="live-now" readonly /></div>
-        <div class="field"><label>Valor</label><input id="guestValue" readonly /></div>
-        <div class="field"><label>Forma de Pago</label><select id="guestPayment1">${PAYMENT_METHODS.map(p=>`<option>${p}</option>`).join('')}</select></div>
+        <div class="field"><label>Total del servicio</label><input id="guestValue" type="number" min="0" step="0.01" /></div>
+        <div class="field"><label>Cantidad de huéspedes</label><input id="guestCount" type="number" min="1" step="1" value="1" /></div>
+        <div class="field"><label>Valor unitario por persona</label><input id="guestUnitValue" readonly /></div>
         <div class="field"><label>Monto Recibido</label><input id="guestReceived1" type="number" min="0" step="0.01" placeholder="Vacío = cartera" /></div>
-        <div class="field"><label>Pago Dividido</label><label class="pill" style="justify-content:center"><input id="guestSplit" type="checkbox" style="width:auto" /> Activar segundo pago</label></div>
-        <div class="field split-guest hidden"><label>Segundo método</label><select id="guestPayment2">${PAYMENT_METHODS.map(p=>`<option>${p}</option>`).join('')}</select></div>
-        <div class="field split-guest hidden"><label>Monto segundo método</label><input id="guestReceived2" type="number" min="0" step="0.01" /></div>
+        <div class="field"><label>Pago dividido</label><label class="pill" style="justify-content:center"><input id="guestSplit" type="checkbox" style="width:auto" /> Activar segundo pago</label></div>
+        <div class="field split-guest hidden"><label>Segundo monto recibido</label><input id="guestReceived2" type="number" min="0" step="0.01" /></div>
         <div class="field"><label>Cambio / Saldo</label><input id="guestChange" readonly /></div>
-
-        <!-- // MEJORA ACOMPAÑANTES -->
-        <div class="field full">
-          <label class="companions-toggle" for="guestHasCompanions">
-            <input id="guestHasCompanions" type="checkbox" />
-            <span>¿La persona viene con acompañantes?</span>
-          </label>
-        </div>
+        <div class="field full"><label class="companions-toggle" for="guestHasCompanions"><input id="guestHasCompanions" type="checkbox" /><span>¿Deseas registrar los datos de los acompañantes? (opcional)</span></label></div>
       </div>
-
-      <!-- // MEJORA ACOMPAÑANTES -->
       <div id="guestCompanionsPanel" class="companions-panel hidden" style="margin-top:16px">
-        <div class="companions-panel-head">
-          <div>
-            <h4>Datos de los acompañantes</h4>
-            <span class="mini">Estos datos serán informativos y quedarán asociados únicamente a la estadía del titular.</span>
-          </div>
-          <button id="addGuestCompanion" class="btn btn-soft btn-sm" type="button"><i data-lucide="user-plus"></i> Agregar otro acompañante</button>
-        </div>
+        <div class="companions-panel-head"><div><h4>Datos de los acompañantes</h4><span class="mini">Puedes dejar nombre y cédula vacíos; la cantidad de huéspedes se registra por separado.</span></div><button id="addGuestCompanion" class="btn btn-soft btn-sm" type="button"><i data-lucide="user-plus"></i> Agregar acompañante</button></div>
         <div id="guestCompanionsList" class="companions-list"></div>
       </div>
-
       <button id="saveGuest" class="btn btn-primary" style="margin-top:16px" type="button"><i data-lucide="save"></i> Guardar registro</button>
     </div>
   `);
   setupLiveClock($('#content'));
 
-  // MEJORA ACOMPAÑANTES
-  let companionCounter = 0;
-  const companionsList = $('#guestCompanionsList');
-
-  const addCompanionRow = (data = {}) => {
-    companionCounter += 1;
-    const row = document.createElement('div');
-    row.className = 'companion-row';
-    row.dataset.companionRow = String(companionCounter);
-    row.innerHTML = `
-      <div class="field">
-        <label for="companionName${companionCounter}">Nombre completo</label>
-        <input id="companionName${companionCounter}" data-companion-name autocomplete="off" value="${escapeHtml(data.nombreCompleto || '')}" />
-      </div>
-      <div class="field">
-        <label for="companionCedula${companionCounter}">Número de cédula</label>
-        <input id="companionCedula${companionCounter}" data-companion-cedula autocomplete="off" value="${escapeHtml(data.cedula || '')}" />
-      </div>
-      <button class="btn btn-danger btn-sm" data-remove-companion type="button"><i data-lucide="trash-2"></i> Eliminar</button>
-    `;
-    $('[data-remove-companion]', row).addEventListener('click', () => row.remove());
-    companionsList.appendChild(row);
-    initIcons();
+  let companionCounter=0;
+  let calendarArrivalReservationId=null;
+  const companionsList=$('#guestCompanionsList');
+  const addCompanionRow=(data={})=>{
+    companionCounter+=1;
+    const row=document.createElement('div');
+    row.className='companion-row';row.dataset.companionRow=String(companionCounter);
+    row.innerHTML=`<div class="field"><label for="companionName${companionCounter}">Nombre completo (opcional)</label><input id="companionName${companionCounter}" data-companion-name autocomplete="off" value="${escapeHtml(data.nombreCompleto||'')}" /></div>
+      <div class="field"><label for="companionCedula${companionCounter}">Número de cédula (opcional)</label><input id="companionCedula${companionCounter}" data-companion-cedula autocomplete="off" value="${escapeHtml(data.cedula||'')}" /></div>
+      <button class="btn btn-danger btn-sm" data-remove-companion type="button"><i data-lucide="trash-2"></i> Eliminar</button>`;
+    $('[data-remove-companion]',row).addEventListener('click',()=>row.remove());
+    companionsList.appendChild(row);initIcons();
   };
-
-  const collectCompanions = () => {
-    if (!$('#guestHasCompanions').checked) return { valid:true, acompanantes:[] };
-
-    const rows = $$('.companion-row', companionsList);
-    const acompanantes = rows.map(row => ({
-      nombreCompleto: $('[data-companion-name]', row).value.trim(),
-      cedula: $('[data-companion-cedula]', row).value.trim()
-    }));
-    const valid = acompanantes.length > 0 && acompanantes.every(item => item.nombreCompleto && item.cedula);
-    return { valid, acompanantes };
-  };
-
-  $('#guestHasCompanions').addEventListener('change', () => {
-    const enabled = $('#guestHasCompanions').checked;
-    $('#guestCompanionsPanel').classList.toggle('hidden', !enabled);
-    if (enabled && !$$('.companion-row', companionsList).length) addCompanionRow();
+  const collectCompanions=()=>({valid:true,acompanantes:!$('#guestHasCompanions').checked?[]:$$('.companion-row',companionsList).map(row=>({nombreCompleto:$('[data-companion-name]',row).value.trim(),cedula:$('[data-companion-cedula]',row).value.trim()})).filter(item=>item.nombreCompleto||item.cedula)});
+  $('#guestHasCompanions').addEventListener('change',()=>{
+    const enabled=$('#guestHasCompanions').checked;
+    $('#guestCompanionsPanel').classList.toggle('hidden',!enabled);
+    if(enabled&&!$$('.companion-row',companionsList).length)addCompanionRow();
   });
-  $('#addGuestCompanion').addEventListener('click', () => addCompanionRow());
+  $('#addGuestCompanion').addEventListener('click',()=>addCompanionRow());
 
-  const getSelectedService = () => services.find(s => s.id === $('#guestService').value);
-  const updateRoomVisibility = () => {
-    const service = getSelectedService();
-    const requiresRoom = !service || service.requiereHabitacion !== false;
-    $('#guestRoomField').classList.toggle('hidden', !!service && !requiresRoom);
-    if (service && !requiresRoom) $('#guestRoom').value = '';
+  const getSelectedService=()=>services.find(s=>s.id===$('#guestService').value);
+  const updateRoomVisibility=()=>{
+    const service=getSelectedService();
+    const requiresRoom=!service||service.requiereHabitacion!==false;
+    $('#guestRoomField').classList.toggle('hidden',!!service&&!requiresRoom);
+    if(service&&!requiresRoom)$('#guestRoom').value='';
   };
-
-  const updateSelects = () => {
-    const currentService = $('#guestService').value;
-    const currentRoom = $('#guestRoom').value;
-    $('#guestService').innerHTML = `<option value="">Selecciona...</option>` + services.map(s=>`<option value="${s.id}">${escapeHtml(s.descripcion)}</option>`).join('');
-    $('#guestRoom').innerHTML = `<option value="">Selecciona...</option>` + rooms.filter(r => r.estado !== 'ocupada').map(r=>`<option value="${r.id}">${escapeHtml(r.nombre)}</option>`).join('');
-    if (services.some(s => s.id === currentService)) $('#guestService').value = currentService;
-    if (rooms.some(r => r.id === currentRoom && r.estado !== 'ocupada')) $('#guestRoom').value = currentRoom;
+  const calc=()=>{
+    const total=parseMoney($('#guestValue').value);
+    const count=Math.floor(safeNumber($('#guestCount').value));
+    $('#guestUnitValue').value=count>0?money(total/count):money(0);
+    const received1=$('#guestReceived1').value===''?0:safeNumber($('#guestReceived1').value);
+    const received2=$('#guestSplit').checked?safeNumber($('#guestReceived2').value):0;
+    const diff=received1+received2-total;
+    $('#guestChange').value=diff>=0?`Devuelve ${money(diff)}`:`Pendiente ${money(Math.abs(diff))}`;
     updateRoomVisibility();
   };
-
-  const calc = () => {
-    const service = getSelectedService();
-    $('#guestValue').value = service ? safeNumber(service.valor).toFixed(2) : '';
-    const total = service ? safeNumber(service.valor) : 0;
-    const received1 = $('#guestReceived1').value === '' ? 0 : safeNumber($('#guestReceived1').value);
-    const received2 = $('#guestSplit').checked ? safeNumber($('#guestReceived2').value) : 0;
-    const diff = received1 + received2 - total;
-    $('#guestChange').value = diff >= 0 ? `Devuelve ${money(diff)}` : `Pendiente ${money(Math.abs(diff))}`;
+  const applyCalendarArrivalDraft=()=>{
+    if(!calendarArrivalDraft)return;
+    const draft=calendarArrivalDraft;
+    if(draft.serviceId&&!services.some(s=>s.id===draft.serviceId))return;
+    if(draft.roomId&&!rooms.some(r=>r.id===draft.roomId))return;
+    $('#guestName').value=draft.clienteNombre||'';
+    $('#guestCedula').value=draft.cedula||'';
+    $('#guestPhone').value=draft.telefono||'';
+    $('#guestCount').value=Math.max(1,safeNumber(draft.cantidadPersonas)||1);
+    if(draft.serviceId)$('#guestService').value=draft.serviceId;
+    const draftService=services.find(service=>service.id===draft.serviceId);
+    $('#guestValue').value=draft.valorTotal!==undefined?safeNumber(draft.valorTotal):(draftService?safeNumber(draftService.valor):'');
+    $('#guestReceived1').value=safeNumber(draft.abono)>0?safeNumber(draft.abono):'';
+    calendarArrivalReservationId=draft.reservationId||null;
+    if(draft.roomId)$('#guestRoom').value=draft.roomId;
+    selectedClient=clients.find(c=>c.cedula&&c.cedula===draft.cedula)||null;
+    calendarArrivalDraft=null;
+    calc();
+  };
+  const updateSelects=()=>{
+    const currentService=$('#guestService').value;
+    const currentRoom=$('#guestRoom').value;
+    $('#guestService').innerHTML='<option value="">Selecciona...</option>'+services.map(service=>`<option value="${service.id}">${escapeHtml(service.descripcion)}</option>`).join('');
+    $('#guestRoom').innerHTML='<option value="">Selecciona...</option>'+rooms.filter(room=>room.estado!=='ocupada').map(room=>`<option value="${room.id}">${escapeHtml(room.nombre)}</option>`).join('');
+    if(services.some(service=>service.id===currentService))$('#guestService').value=currentService;
+    if(rooms.some(room=>room.id===currentRoom&&room.estado!=='ocupada'))$('#guestRoom').value=currentRoom;
     updateRoomVisibility();
+    applyCalendarArrivalDraft();
   };
 
-  $('#guestService').addEventListener('change', calc);
-  ['guestReceived1','guestReceived2'].forEach(id => $('#' + id).addEventListener('input', calc));
-  $('#guestSplit').addEventListener('change', () => { $$('.split-guest').forEach(el=>el.classList.toggle('hidden', !$('#guestSplit').checked)); calc(); });
+  $('#guestService').addEventListener('change',()=>{
+    const service=getSelectedService();
+    $('#guestValue').value=service?safeNumber(service.valor):'';
+    calc();
+  });
+  ['guestValue','guestCount','guestReceived1','guestReceived2'].forEach(id=>$('#'+id).addEventListener('input',calc));
+  $('#guestSplit').addEventListener('change',()=>{$$('.split-guest').forEach(el=>el.classList.toggle('hidden',!$('#guestSplit').checked));calc();});
+  bindAutocomplete($('#guestName'),$('#guestSuggest'),()=>clients,x=>x.nombre||'',client=>{
+    selectedClient=client;$('#guestName').value=client.nombre;$('#guestCedula').value=client.cedula||'';$('#guestPhone').value=client.celular||'';
+  });
 
-  bindAutocomplete($('#guestName'), $('#guestSuggest'), () => clients, x => x.nombre || '', c => { selectedClient = c; $('#guestName').value = c.nombre; $('#guestCedula').value = c.cedula || ''; });
-
-  $('#saveGuest').addEventListener('click', async () => {
-    const service = getSelectedService();
-    const requiresRoom = service ? service.requiereHabitacion !== false : true;
-    const room = requiresRoom ? rooms.find(r => r.id === $('#guestRoom').value) : null;
-    const clienteNombre = $('#guestName').value.trim();
-
-    if (!clienteNombre || !service || (requiresRoom && !room)) {
-      toast(requiresRoom ? 'Completa cliente, servicio y habitación.' : 'Completa cliente y servicio.', 'error');
-      return;
+  $('#saveGuest').addEventListener('click',async()=>{
+    const service=getSelectedService();
+    const requiresRoom=service?service.requiereHabitacion!==false:true;
+    const room=requiresRoom?rooms.find(r=>r.id===$('#guestRoom').value):null;
+    const clienteNombre=$('#guestName').value.trim();
+    const cedula=$('#guestCedula').value.trim();
+    const telefono=$('#guestPhone').value.trim();
+    const cantidadHuespedes=Math.floor(safeNumber($('#guestCount').value));
+    const total=parseMoney($('#guestValue').value);
+    if(!clienteNombre||!service||(requiresRoom&&!room)||cantidadHuespedes<1||total<=0){
+      toast(requiresRoom?'Completa cliente, servicio, habitación, total y cantidad de huéspedes.':'Completa cliente, servicio, total y cantidad de huéspedes.','error');return;
     }
-
-    // MEJORA ACOMPAÑANTES
-    const companionData = collectCompanions();
-    if (!companionData.valid) {
-      toast('Completa el nombre y la cédula de cada acompañante, o elimina las filas vacías.', 'error');
-      return;
-    }
-    const acompanantes = companionData.acompanantes;
-
-    try {
-      const total = safeNumber(service.valor);
-      const amount1 = $('#guestReceived1').value === '' ? 0 : safeNumber($('#guestReceived1').value);
-      const amount2 = $('#guestSplit').checked ? safeNumber($('#guestReceived2').value) : 0;
-      const received = amount1 + amount2;
-      const paid = Math.min(received, total);
-      const debt = Math.max(total - received, 0);
-      const payments = getPaymentDistribution($('#guestPayment1').value, amount1, $('#guestSplit').checked, $('#guestPayment2').value, amount2);
-      const exit = requiresRoom ? calculateExitDate(service, new Date()) : null;
-      if (requiresRoom && !exit) throw new Error('No fue posible calcular la hora de salida del servicio seleccionado.');
-
-      const batch = db.batch();
-      let registroRef = null;
-      if (paid > 0) {
-        registroRef = db.collection('registros').doc();
-        batch.set(registroRef, {
-          clienteNombre, clienteId: selectedClient?.id || null, cedula: $('#guestCedula').value.trim(),
-          // MEJORA ACOMPAÑANTES
-          acompanantes,
-          servicioId: service.id, servicioDescripcion: service.descripcion,
-          requiereHabitacion: requiresRoom,
-          habitacionId: requiresRoom ? room.id : null,
-          habitacionNombre: requiresRoom ? room.nombre : null,
-          valorTotal: total, valorPagado: paid, valor: paid, saldoPendiente: debt,
-          formaPago: $('#guestPayment1').value, pagoDividido: $('#guestSplit').checked, pagos: payments,
-          fecha: serverNow(), createdAt: serverNow(), origen: requiresRoom ? 'hospedaje' : 'servicio', creadoPor: currentUser.email
+    const companionData=collectCompanions();
+    const acompanantes=companionData.acompanantes;
+    try{
+      const amount1=$('#guestReceived1').value===''?0:safeNumber($('#guestReceived1').value);
+      const splitPayment=$('#guestSplit').checked;
+      const amount2=splitPayment?safeNumber($('#guestReceived2').value):0;
+      if(amount1<0||amount2<0){toast('Los montos recibidos no pueden ser negativos.','error');return;}
+      const received=amount1+amount2;
+      const paid=Math.min(received,total);
+      const debt=Math.max(total-received,0);
+      const exit=requiresRoom?calculateExitDate(service,new Date()):null;
+      if(requiresRoom&&!exit)throw new Error('No fue posible calcular la hora de salida del servicio seleccionado.');
+      const batch=db.batch();
+      const registroRef=db.collection('registros').doc();
+      // Se mantiene la estructura original del registro. La forma de pago se completa exclusivamente en nuevo_pagos.
+      batch.set(registroRef,{
+        clienteNombre,clienteId:selectedClient?.id||null,cedula,acompanantes,
+        servicioId:service.id,servicioDescripcion:service.descripcion,
+        requiereHabitacion:requiresRoom,habitacionId:requiresRoom?room.id:null,habitacionNombre:requiresRoom?room.nombre:null,
+        valorTotal:total,valorPagado:paid,valor:paid,saldoPendiente:debt,
+        formaPago:'',pagoDividido:false,pagos:[],
+        fecha:serverNow(),createdAt:serverNow(),origen:requiresRoom?'hospedaje':'servicio',creadoPor:currentUser.email
+      });
+      const detailRef=db.collection(NEW_COLLECTIONS.guestDetails).doc(registroRef.id);
+      const guestDetailData={
+        registroId:registroRef.id,cantidadHuespedes,totalServicio:total,
+        valorUnitarioPersona:cantidadHuespedes>0?total/cantidadHuespedes:0,
+        telefono,reservaId:calendarArrivalReservationId||null,createdAt:serverNow(),updatedAt:serverNow()
+      };
+      const paymentRef=db.collection(NEW_COLLECTIONS.payments).doc(paymentDocId('registro',registroRef.id));
+      const pendingMeta={
+        tipoRegistro:'registro',registroId:registroRef.id,estado:'pendiente',formaPago:'',pagoDividido:splitPayment,pagos:[],
+        montoRecibido:received,montoPrimero:amount1,montoSegundo:amount2,saldoPendiente:debt,
+        createdAt:serverNow(),updatedAt:serverNow()
+      };
+      if(debt>0||received<=0){
+        const debtRef=db.collection('cartera').doc();
+        batch.set(debtRef,{
+          clienteNombre,clienteId:selectedClient?.id||null,cedula,descripcion:service.descripcion,
+          valorPendiente:debt>0?debt:total,valorOriginal:total,origen:requiresRoom?'hospedaje':'servicio',servicioId:service.id,
+          requiereHabitacion:requiresRoom,habitacionId:requiresRoom?room.id:null,habitacionNombre:requiresRoom?room.nombre:null,
+          fecha:serverNow(),createdAt:serverNow()
         });
       }
-
-      // MEJORA ACOMPAÑANTES: no se agrega el array a Cartera; la deuda pertenece solo al titular.
-      if (debt > 0 || received <= 0) {
-        const debtRef = db.collection('cartera').doc();
-        batch.set(debtRef, {
-          clienteNombre, clienteId: selectedClient?.id || null, cedula: $('#guestCedula').value.trim(), descripcion: service.descripcion,
-          valorPendiente: debt > 0 ? debt : total, valorOriginal: total,
-          origen: requiresRoom ? 'hospedaje' : 'servicio', servicioId: service.id,
-          requiereHabitacion: requiresRoom,
-          habitacionId: requiresRoom ? room.id : null,
-          habitacionNombre: requiresRoom ? room.nombre : null,
-          fecha: serverNow(), createdAt: serverNow()
-        });
-      }
-
-      if (requiresRoom) {
-        const roomRef = db.collection('habitaciones').doc(room.id);
-        batch.set(roomRef, {
-          estado:'ocupada', updatedAt: serverNow(),
-          estadiaActiva: {
-            clienteNombre, clienteId: selectedClient?.id || null, cedula: $('#guestCedula').value.trim(), servicioId: service.id,
-            // MEJORA ACOMPAÑANTES
-            acompanantes,
-            servicioDescripcion: service.descripcion, valor: total, checkIn: serverNow(), expiresAt: firebase.firestore.Timestamp.fromDate(exit),
-            tipoTiempo: service.tipoTiempo, horas: service.horas || null, horaSalida: service.horaSalida || null, registroId: registroRef?.id || null
+      if(requiresRoom){
+        const roomRef=db.collection('habitaciones').doc(room.id);
+        batch.set(roomRef,{
+          estado:'ocupada',updatedAt:serverNow(),
+          estadiaActiva:{
+            clienteNombre,clienteId:selectedClient?.id||null,cedula,servicioId:service.id,acompanantes,
+            servicioDescripcion:service.descripcion,valor:total,checkIn:serverNow(),expiresAt:firebase.firestore.Timestamp.fromDate(exit),
+            tipoTiempo:service.tipoTiempo,horas:service.horas||null,horaSalida:service.horaSalida||null,registroId:registroRef.id
           }
-        }, { merge:true });
+        },{merge:true});
       }
-
       await batch.commit();
-      toast(requiresRoom ? 'Registro guardado y habitación ocupada' : 'Servicio registrado sin habitación');
-      selectedClient = null;
-      $('#guestName').value='';
-      $('#guestCedula').value='';
-      $('#guestService').value='';
-      $('#guestRoom').value='';
-      $('#guestReceived1').value='';
-      $('#guestReceived2').value='';
-      $('#guestSplit').checked=false;
+      const arrivedReservationId=calendarArrivalReservationId;
+      let paymentSaved=true;
+      let detailsSaved=true;
+      let reservationSaved=true;
+      try { await detailRef.set(guestDetailData,{merge:true}); } catch(detailError) { detailsSaved=false; console.error('Registro guardado, pero faltan detalles de huéspedes.',detailError); }
+      try { await paymentRef.set(pendingMeta,{merge:true}); } catch(paymentError) { paymentSaved=false; console.error('Registro guardado, pero no se pudo crear el pago pendiente.',paymentError); }
+      if(arrivedReservationId){
+        try { await db.collection(NEW_COLLECTIONS.reservations).doc(arrivedReservationId).set({estado:'registrada',llegadaRegistroId:registroRef.id,registradaAt:serverNow(),updatedAt:serverNow()},{merge:true}); }
+        catch(reservationError) { reservationSaved=false; console.error('No se pudo actualizar el estado de la reserva.',reservationError); }
+      }
+      const writeWarnings=[];
+      if(!detailsSaved)writeWarnings.push('cantidad/teléfono');
+      if(!paymentSaved)writeWarnings.push('pago pendiente');
+      if(!reservationSaved)writeWarnings.push('estado de reserva');
+      toast(writeWarnings.length?`Registro guardado, pero no se pudo guardar: ${writeWarnings.join(', ')}. Revisa los permisos de Firestore.`:(requiresRoom?'Registro guardado y habitación ocupada':'Servicio registrado sin habitación'),writeWarnings.length?'error':'success');
+      calendarArrivalReservationId=null;
+      const paymentOptions={
+        type:'registro',recordId:registroRef.id,total,amount1,amount2,split:splitPayment,
+        clientName:clienteNombre,documentNumber:registroRef.id,dateLabel:localDateTime(new Date()),
+        serviceDescription:service.descripcion,roomName:requiresRoom?room.nombre:'',cedula,phone:telefono,
+        guestCount:cantidadHuespedes,balance:debt,notes:'',existingMeta:pendingMeta,persistenceWarning:!paymentSaved
+      };
+      selectedClient=null;
+      $('#guestName').value='';$('#guestCedula').value='';$('#guestPhone').value='';$('#guestService').value='';$('#guestRoom').value='';
+      $('#guestValue').value='';$('#guestCount').value='1';$('#guestReceived1').value='';$('#guestReceived2').value='';$('#guestSplit').checked=false;
       $$('.split-guest').forEach(el=>el.classList.add('hidden'));
-
-      // MEJORA ACOMPAÑANTES
-      $('#guestHasCompanions').checked = false;
-      $('#guestCompanionsPanel').classList.add('hidden');
-      companionsList.innerHTML = '';
-      companionCounter = 0;
-
+      $('#guestHasCompanions').checked=false;$('#guestCompanionsPanel').classList.add('hidden');companionsList.innerHTML='';companionCounter=0;
       calc();
-    } catch(err) { showError(err, 'No fue posible guardar el registro'); }
+      openPaymentModal(paymentOptions);
+    }catch(err){showError(err,'No fue posible guardar el registro');}
   });
 
-  addUnsub(db.collection('clientes').onSnapshot(snap => { clients = snap.docs.map(doc => ({id:doc.id,...doc.data()})); }));
-  addUnsub(db.collection('servicios').onSnapshot(snap => { services = snap.docs.map(doc => ({id:doc.id,...doc.data()})); updateSelects(); calc(); }));
-  addUnsub(db.collection('habitaciones').onSnapshot(snap => { rooms = snap.docs.map(doc => ({id:doc.id,...doc.data()})); updateSelects(); }));
+  addUnsub(db.collection('clientes').onSnapshot(snap=>{clients=snap.docs.map(doc=>({id:doc.id,...doc.data()}));applyCalendarArrivalDraft();}));
+  addUnsub(db.collection('servicios').onSnapshot(snap=>{services=snap.docs.map(doc=>({id:doc.id,...doc.data()}));updateSelects();calc();}));
+  addUnsub(db.collection('habitaciones').onSnapshot(snap=>{rooms=snap.docs.map(doc=>({id:doc.id,...doc.data()}));updateSelects();}));
   updateSelects();
 }
-// [MEJORA #3 - FIN]
 
 /* =========================
    17. SECCIÓN: HISTORIAL DE REGISTROS
    ========================= */
 function renderHistorialRegistros() {
-  let registros = [];
-  // [MEJORA #3 - INICIO]
+  let registros=[];
+  let paymentMap={};
+  let guestDetails={};
   setContent(`
     ${sectionIntro('Historial de Registros', 'Historial de ingresos por servicios, hospedaje y abonos de cartera.')}
     <div class="card">
       ${renderDateToolbar('historial-registros')}
-      <div class="toolbar">
-        <div class="field" style="min-width:min(100%,360px)">
-          <label>Buscar registro</label>
-          <input id="recordSearch" type="search" placeholder="Buscar por cédula o nombre..." autocomplete="off" />
-        </div>
-      </div>
+      <div class="toolbar"><div class="field" style="min-width:min(100%,360px)"><label>Buscar registro</label><input id="recordSearch" type="search" placeholder="Buscar por cédula o nombre..." autocomplete="off" /></div></div>
       <div class="totalizer"><span>Total registros filtrados</span><strong id="totalRegistros">${money(0)}</strong></div>
       <div id="registrosTable"></div>
     </div>
   `);
-  // [MEJORA #3 - FIN]
-  const render = () => {
-    const start = $('#filterStart').value;
-    const end = $('#filterEnd').value;
-    const search = normalizeSearchText($('#recordSearch')?.value || '');
-    const filtered = registros.filter(r => {
-      const haystack = normalizeSearchText(`${r.cedula || ''} ${r.clienteNombre || ''}`);
-      return inDateRange(r, start, end) && (!search || haystack.includes(search));
+  const render=()=>{
+    const start=$('#filterStart').value;
+    const end=$('#filterEnd').value;
+    const search=normalizeSearchText($('#recordSearch')?.value||'');
+    const filtered=registros.filter(record=>{
+      const detail=guestDetails[record.id]||{};
+      const haystack=normalizeSearchText(`${record.cedula||''} ${record.clienteNombre||''} ${detail.telefono||''}`);
+      return inDateRange(record,start,end)&&(!search||haystack.includes(search));
     });
-    $('#totalRegistros').textContent = money(filtered.reduce((s,r)=>s+safeNumber(r.valor || r.valorPagado),0));
-    if (!filtered.length) {
-      $('#registrosTable').innerHTML = emptyState(search ? 'No hay registros que coincidan con la búsqueda.' : 'No hay registros para mostrar.');
-      initIcons();
-      return;
-    }
-    $('#registrosTable').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Cédula</th><th>Servicio</th><th>Habitación</th><th>Pago</th><th>Valor</th><th></th></tr></thead><tbody>
-      ${filtered.map(r=>`<tr><td>${localDateTime(getDocDate(r)||new Date())}</td><td>${escapeHtml(r.clienteNombre||'-')}</td><td>${escapeHtml(r.cedula||'-')}</td><td>${escapeHtml(r.servicioDescripcion || r.descripcion || '-')}</td><td>${escapeHtml(r.habitacionNombre||'-')}</td><td>${escapeHtml((r.pagos||[]).map(p=>`${p.metodo}: ${money(p.monto)}`).join(' · ') || r.formaPago || '-')}</td><td class="amount">${money(r.valor || r.valorPagado)}</td><td><button class="btn btn-danger btn-sm" data-delete-reg="${r.id}" type="button"><i data-lucide="trash-2"></i> Eliminar</button></td></tr>`).join('')}
+    $('#totalRegistros').textContent=money(filtered.reduce((sum,record)=>sum+safeNumber(record.valor||record.valorPagado),0));
+    if(!filtered.length){$('#registrosTable').innerHTML=emptyState(search?'No hay registros que coincidan con la búsqueda.':'No hay registros para mostrar.');initIcons();return;}
+    $('#registrosTable').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Cédula</th><th>Servicio</th><th>Habitación</th><th>Huéspedes</th><th>Pago</th><th>Valor</th><th>Acciones</th></tr></thead><tbody>
+      ${filtered.map(record=>{
+        const detail=guestDetails[record.id]||{};
+        const meta=getPaymentMeta('registro',record.id,paymentMap);
+        const pending=meta?meta.estado!=='confirmado':(!record.formaPago&&!(record.pagos||[]).length);
+        return `<tr><td>${localDateTime(getDocDate(record)||new Date())}</td><td>${escapeHtml(record.clienteNombre||'-')}</td><td>${escapeHtml(record.cedula||'-')}</td><td>${escapeHtml(record.servicioDescripcion||record.descripcion||'-')}</td><td>${escapeHtml(record.habitacionNombre||'-')}</td><td>${safeNumber(detail.cantidadHuespedes)||'-'}</td><td>${escapeHtml(paymentTextForRecord(record,'registros',paymentMap))}</td><td class="amount">${money(record.valor||record.valorPagado)}</td><td><div style="display:flex;gap:7px;flex-wrap:wrap">${pending?`<button class="btn btn-primary btn-sm" data-complete-record-payment="${record.id}" type="button"><i data-lucide="credit-card"></i> Completar pago</button>`:''}<button class="btn btn-danger btn-sm" data-delete-reg="${record.id}" type="button"><i data-lucide="trash-2"></i> Eliminar</button></div></td></tr>`;
+      }).join('')}
     </tbody></table></div>`;
-    $$('[data-delete-reg]').forEach(btn => btn.addEventListener('click', async () => {
-      if (!confirmPassword()) { toast('Contraseña incorrecta.', 'error'); return; }
-      try { await db.collection('registros').doc(btn.dataset.deleteReg).delete(); toast('Registro eliminado'); }
-      catch(err) { showError(err, 'No fue posible eliminar'); }
+    $$('[data-complete-record-payment]').forEach(btn=>btn.addEventListener('click',()=>{
+      const record=registros.find(r=>r.id===btn.dataset.completeRecordPayment);
+      if(!record)return;
+      const detail=guestDetails[record.id]||{};
+      const meta=getPaymentMeta('registro',record.id,paymentMap);
+      openPaymentModal({
+        type:'registro',recordId:record.id,total:record.valorTotal||record.valor||record.valorPagado||0,
+        amount1:meta?.montoPrimero??meta?.montoRecibido??record.valorPagado??0,
+        amount2:meta?.montoSegundo??0,split:meta?.pagoDividido||false,
+        clientName:record.clienteNombre||'',documentNumber:record.id,
+        dateLabel:localDateTime(getDocDate(record)||new Date()),
+        serviceDescription:record.servicioDescripcion||record.descripcion||'',roomName:record.habitacionNombre||'',
+        cedula:record.cedula||'',phone:detail.telefono||'',guestCount:detail.cantidadHuespedes||0,
+        balance:record.saldoPendiente||0,existingMeta:meta
+      });
+    }));
+    $$('[data-delete-reg]').forEach(btn=>btn.addEventListener('click',async()=>{
+      if(!confirmPassword()){toast('Contraseña incorrecta.','error');return;}
+      try{await db.collection('registros').doc(btn.dataset.deleteReg).delete();toast('Registro eliminado');}
+      catch(err){showError(err,'No fue posible eliminar');}
     }));
     initIcons();
   };
-  $('#recordSearch').addEventListener('input', render);
-  bindDateFilterGuard('historial-registros', render);
-  addUnsub(db.collection('registros').orderBy('createdAt','desc').onSnapshot(snap => { registros = snap.docs.map(doc => ({id:doc.id,...doc.data()})); render(); }));
+  $('#recordSearch').addEventListener('input',render);
+  bindDateFilterGuard('historial-registros',render);
+  addUnsub(db.collection('registros').orderBy('createdAt','desc').onSnapshot(snap=>{registros=snap.docs.map(doc=>({id:doc.id,...doc.data()}));render();}));
+  addUnsub(db.collection(NEW_COLLECTIONS.payments).onSnapshot(snap=>{paymentMap=paymentMapFromDocs(snap.docs);render();}));
+  addUnsub(db.collection(NEW_COLLECTIONS.guestDetails).onSnapshot(snap=>{guestDetails=paymentMapFromDocs(snap.docs);render();}));
 }
 
 /* =========================
@@ -2359,7 +2559,7 @@ function renderCartera() {
    19. SECCIÓN: DASHBOARD
    ========================= */
 function renderDashboard() {
-  let ventas = [], compras = [], gastos = [], registros = [], inventario = [], metaDoc = { valor: 0 };
+  let ventas = [], compras = [], gastos = [], registros = [], inventario = [], metaDoc = { valor: 0 }, paymentMap = {};
   setContent(`
     ${sectionIntro('Dashboard', 'Indicadores comerciales, hoteleros e inventario valorizado.')}
     <div class="card" style="margin-bottom:16px">${renderDateToolbar('dashboard')}
@@ -2378,12 +2578,13 @@ function renderDashboard() {
   $('#monthlyGoal').addEventListener('blur', saveGoal);
 
   function sumPaymentsByMethod(records) {
-    const map = {};
-    records.forEach(r => {
-      const pagos = Array.isArray(r.pagos) && r.pagos.length ? r.pagos : [{ metodo: r.formaPago || 'Sin método', monto: safeNumber(r.valor || r.totalPagado || r.valorPagado) }];
-      pagos.forEach(p => map[p.metodo || 'Sin método'] = (map[p.metodo || 'Sin método'] || 0) + safeNumber(p.monto));
-    });
-    return map;
+    const salesRecords = records.filter(record => record.facturaId !== undefined);
+    const guestRecords = records.filter(record => record.facturaId === undefined);
+    const salesMap = aggregatePaymentsByMethod(salesRecords, paymentMap, 'ventas');
+    const guestMap = aggregatePaymentsByMethod(guestRecords, paymentMap, 'registros');
+    const combined = { ...salesMap };
+    Object.entries(guestMap).forEach(([method,value]) => combined[method] = (combined[method] || 0) + value);
+    return combined;
   }
 
   function renderCharts(barValues, paymentMap, projection, goal) {
@@ -2486,6 +2687,7 @@ function renderDashboard() {
   addUnsub(db.collection('registros').onSnapshot(snap => { registros = snap.docs.map(doc => ({id:doc.id,...doc.data()})); render(); }));
   addUnsub(db.collection('inventario').onSnapshot(snap => { inventario = snap.docs.map(doc => ({id:doc.id,...doc.data()})); render(); }));
   addUnsub(db.collection('ajustes').doc('dashboard').onSnapshot(doc => { metaDoc = doc.exists ? doc.data() : { metaMensual:0 }; render(); }));
+  addUnsub(db.collection(NEW_COLLECTIONS.payments).onSnapshot(snap => { paymentMap = paymentMapFromDocs(snap.docs); render(); }));
 }
 
 function metricCard(title, value, icon) {
@@ -2497,12 +2699,693 @@ function simpleTable(title, headers, rows) {
   return `<div class="card"><h3>${escapeHtml(title)}</h3>${rows.length ? `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : emptyState('Sin datos en el rango seleccionado.')}</div>`;
 }
 
+/* ============================================================
+   NUEVAS FUNCIONES: pagos independientes, configuración y facturas
+   ============================================================ */
+function paymentDocId(type, recordId) {
+  return `${type}_${recordId}`;
+}
+
+function paymentMapFromDocs(docs) {
+  const map = {};
+  (docs || []).forEach(doc => { map[doc.id] = { id:doc.id, ...doc.data() }; });
+  return map;
+}
+
+function getPaymentMeta(type, recordId, paymentMap={}) {
+  if (!recordId) return null;
+  return paymentMap[paymentDocId(type, recordId)] || null;
+}
+
+function paymentTextForRecord(record, type, paymentMap={}) {
+  const meta = type === 'ventas'
+    ? getPaymentMeta('factura', record.facturaId, paymentMap)
+    : getPaymentMeta('registro', record.id, paymentMap);
+  if (meta) {
+    if (meta.estado !== 'confirmado') return 'Pago pendiente';
+    if (Array.isArray(meta.pagos) && meta.pagos.length) {
+      return meta.pagos.map(p => `${p.metodo}: ${money(p.monto)}`).join(' · ');
+    }
+    return meta.formaPago || 'Pago confirmado';
+  }
+  const legacyText=(record.pagos || []).map(p => `${p.metodo}: ${money(p.monto)}`).join(' · ') || record.formaPago || '';
+  return legacyText || 'Pago pendiente';
+}
+
+function aggregatePaymentsByMethod(records, paymentMap={}, type='ventas') {
+  const map = {};
+  (records || []).forEach(record => {
+    const meta = type === 'registros'
+      ? getPaymentMeta('registro', record.id, paymentMap)
+      : getPaymentMeta('factura', record.facturaId, paymentMap);
+    let payments = null;
+    if (meta) {
+      if (meta.estado !== 'confirmado') return;
+      payments = Array.isArray(meta.pagos) ? meta.pagos : [];
+    } else {
+      if (!record.formaPago && !(Array.isArray(record.pagos) && record.pagos.length)) return;
+      payments = Array.isArray(record.pagos) && record.pagos.length
+        ? record.pagos
+        : [{ metodo:record.formaPago || 'Sin método', monto:safeNumber(record.valor || record.totalPagado || record.valorPagado) }];
+    }
+    payments.forEach(payment => {
+      const method = payment.metodo || 'Sin método';
+      map[method] = (map[method] || 0) + safeNumber(payment.monto);
+    });
+  });
+  return map;
+}
+
+async function loadBusinessConfig() {
+  try {
+    const snap = await db.collection(NEW_COLLECTIONS.config).doc('principal').get();
+    businessConfig = snap.exists ? snap.data() : {};
+  } catch (err) {
+    console.warn('No fue posible leer la configuración comercial.', err);
+  }
+  return businessConfig;
+}
+
+function renderConfiguracion() {
+  setContent(`
+    ${sectionIntro('Configuración', 'Datos del negocio que aparecerán en las facturas impresas.')}
+    <div class="card business-config-card">
+      <div class="form-grid two">
+        <div class="field full"><label for="businessName">Nombre de la empresa</label><input id="businessName" maxlength="120" placeholder="Nombre del hotel o negocio" /></div>
+        <div class="field"><label for="businessTaxId">Cédula o NIT</label><input id="businessTaxId" maxlength="60" placeholder="Identificación tributaria" /></div>
+        <div class="field"><label for="businessPhone">Número de teléfono</label><input id="businessPhone" type="tel" maxlength="40" placeholder="Teléfono de contacto" /></div>
+        <div class="field full"><label for="businessAddress">Dirección</label><input id="businessAddress" maxlength="180" placeholder="Dirección del establecimiento" /></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px">
+        <button id="saveBusinessConfig" class="btn btn-primary" type="button"><i data-lucide="save"></i> Guardar configuración</button>
+        <span id="businessConfigSaved" class="check-save">✓ Guardado</span>
+      </div>
+      <p class="mini" style="margin-top:14px">La información se almacena de forma independiente y no modifica ninguna colección anterior.</p>
+    </div>
+  `);
+
+  const fill = data => {
+    $('#businessName').value = data.nombreEmpresa || '';
+    $('#businessTaxId').value = data.identificacion || '';
+    $('#businessAddress').value = data.direccion || '';
+    $('#businessPhone').value = data.telefono || '';
+  };
+
+  addUnsub(db.collection(NEW_COLLECTIONS.config).doc('principal').onSnapshot(doc => {
+    businessConfig = doc.exists ? doc.data() : {};
+    fill(businessConfig);
+  }, err => showError(err, 'No fue posible cargar la configuración')));
+
+  $('#saveBusinessConfig').addEventListener('click', async () => {
+    const data = {
+      nombreEmpresa:$('#businessName').value.trim(),
+      identificacion:$('#businessTaxId').value.trim(),
+      direccion:$('#businessAddress').value.trim(),
+      telefono:$('#businessPhone').value.trim(),
+      updatedAt:serverNow(),
+      actualizadoPor:currentUser?.email || ''
+    };
+    if (!data.nombreEmpresa) {
+      toast('Ingresa el nombre de la empresa.', 'error');
+      return;
+    }
+    try {
+      await db.collection(NEW_COLLECTIONS.config).doc('principal').set(data, {merge:true});
+      businessConfig = { ...businessConfig, ...data };
+      $('#businessConfigSaved').classList.add('show');
+      setTimeout(() => $('#businessConfigSaved')?.classList.remove('show'), 1500);
+      toast('Configuración del negocio guardada');
+    } catch (err) { showError(err, 'No fue posible guardar la configuración'); }
+  });
+}
+
+function ensurePrintArea() {
+  let area = $('#printArea');
+  if (!area) {
+    area = document.createElement('div');
+    area.id = 'printArea';
+    area.className = 'print-area';
+    document.body.appendChild(area);
+  }
+  return area;
+}
+
+function buildPaymentDraftFromModal() {
+  const method1 = $('#paymentMethod1')?.value || '';
+  const method2 = $('#paymentMethod2')?.value || '';
+  const split = !!$('#paymentSplit')?.checked;
+  const amount1 = safeNumber($('#paymentAmount1')?.value);
+  const amount2 = split ? safeNumber($('#paymentAmount2')?.value) : 0;
+  const validSelection = !!method1 && (!split || amount2<=0 || !!method2);
+  const payments = validSelection ? getPaymentDistribution(method1, amount1, split, method2, amount2) : [];
+  return { method1, method2, split, amount1, amount2, payments, validSelection };
+}
+
+async function printBusinessInvoice(data, paymentDraft=null) {
+  await loadBusinessConfig();
+  const area = ensurePrintArea();
+  const payment = paymentDraft || data.paymentMeta || null;
+  let paymentLabel = 'Pendiente de confirmar';
+  if (payment) {
+    if (payment.payments?.length) paymentLabel = payment.payments.map(p => `${escapeHtml(p.metodo)}: ${money(p.monto)}`).join(' · ');
+    else if (payment.formaPago) paymentLabel = escapeHtml(payment.formaPago);
+  }
+  const rows = (data.items || []).length
+    ? data.items.map(item => `<tr><td>${escapeHtml(item.descripcion || 'Producto')}</td><td>${safeNumber(item.cantidad)}</td><td>${money(item.pvpUnitario || item.valorUnitario || 0)}</td><td>${money(item.total || item.valorTotal || 0)}</td></tr>`).join('')
+    : `<tr><td>${escapeHtml(data.serviceDescription || 'Servicio')}</td><td>${safeNumber(data.quantity || data.guestCount || 1)}</td><td>${money(data.unitValue || (safeNumber(data.guestCount)>0?safeNumber(data.total)/safeNumber(data.guestCount):safeNumber(data.total)))}</td><td>${money(data.total || 0)}</td></tr>`;
+  const details = [
+    data.clientName ? `<p><b>Cliente:</b> ${escapeHtml(data.clientName)}</p>` : '',
+    data.cedula ? `<p><b>Cédula:</b> ${escapeHtml(data.cedula)}</p>` : '',
+    data.roomName ? `<p><b>Habitación:</b> ${escapeHtml(data.roomName)}</p>` : '',
+    data.guestCount ? `<p><b>Huéspedes:</b> ${safeNumber(data.guestCount)}</p>` : '',
+    data.phone ? `<p><b>Teléfono:</b> ${escapeHtml(data.phone)}</p>` : ''
+  ].filter(Boolean).join('');
+  area.innerHTML = `
+    <article class="print-invoice">
+      <header class="print-invoice-header">
+        <h1>${escapeHtml(businessConfig.nombreEmpresa || 'Factura')}</h1>
+        ${businessConfig.identificacion ? `<p><b>Cédula / NIT:</b> ${escapeHtml(businessConfig.identificacion)}</p>` : ''}
+        ${businessConfig.direccion ? `<p><b>Dirección:</b> ${escapeHtml(businessConfig.direccion)}</p>` : ''}
+        ${businessConfig.telefono ? `<p><b>Teléfono:</b> ${escapeHtml(businessConfig.telefono)}</p>` : ''}
+        <p><b>${escapeHtml(data.documentLabel || 'Factura')}:</b> ${escapeHtml(data.documentNumber || data.recordId || '-')}</p>
+        <p><b>Fecha y hora:</b> ${escapeHtml(data.dateLabel || localDateTime(new Date()))}</p>
+      </header>
+      ${details}
+      <table><thead><tr><th>Detalle</th><th>Cant.</th><th>Valor unitario</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="print-total">Total: ${money(data.total || 0)}</p>
+      <p><b>Valor recibido:</b> ${money(data.amountReceived ?? 0)}</p>
+      <p><b>Saldo pendiente:</b> ${money(data.balance ?? Math.max(safeNumber(data.total)-safeNumber(data.amountReceived),0))}</p>
+      <p><b>Forma de pago:</b> ${paymentLabel}</p>
+      ${data.notes ? `<p><b>Observaciones:</b> ${escapeHtml(data.notes)}</p>` : ''}
+      <footer class="print-footer">Gracias por preferir nuestros servicios.</footer>
+    </article>`;
+  window.print();
+}
+
+async function openPaymentModal(options) {
+  const {
+    type, recordId, total=0, amount1=0, amount2=0, split=false,
+    clientName='', documentNumber='', dateLabel=localDateTime(new Date()),
+    items=[], serviceDescription='', roomName='', cedula='', phone='', guestCount=0,
+    balance=Math.max(safeNumber(total)-safeNumber(amount1)-safeNumber(amount2),0),
+    notes='', existingMeta=null, persistenceWarning=false
+  } = options;
+  if (!type || !recordId) {
+    toast('No fue posible identificar el registro asociado al pago.', 'error');
+    return;
+  }
+  const collection = db.collection(NEW_COLLECTIONS.payments);
+  const docId = paymentDocId(type, recordId);
+  let paymentMeta = existingMeta;
+  try {
+    if (!paymentMeta) {
+      const snap = await collection.doc(docId).get();
+      paymentMeta = snap.exists ? snap.data() : null;
+    }
+    if (!paymentMeta) {
+      paymentMeta = {
+        tipoRegistro:type, registroId:recordId,
+        estado:'pendiente', formaPago:'', pagos:[],
+        montoRecibido:safeNumber(amount1)+safeNumber(amount2),
+        montoPrimero:safeNumber(amount1),montoSegundo:safeNumber(amount2),pagoDividido:!!split,
+        saldoPendiente:safeNumber(balance), createdAt:serverNow(), updatedAt:serverNow()
+      };
+      await collection.doc(docId).set(paymentMeta, {merge:true});
+    }
+  } catch (err) {
+    showError(err, 'No fue posible preparar el pago');
+    return;
+  }
+
+  const metaPayments = Array.isArray(paymentMeta.pagos) ? paymentMeta.pagos : [];
+  const defaultMethod1 = metaPayments[0]?.metodo || (paymentMeta.estado==='confirmado' ? (paymentMeta.formaPago||PAYMENT_METHODS[0]) : '');
+  const defaultMethod2 = metaPayments[1]?.metodo || '';
+  const defaultAmount1 = paymentMeta.montoPrimero !== undefined ? safeNumber(paymentMeta.montoPrimero) : (paymentMeta.montoRecibido !== undefined ? safeNumber(paymentMeta.montoRecibido) : safeNumber(amount1));
+  const defaultAmount2 = paymentMeta.montoSegundo !== undefined ? safeNumber(paymentMeta.montoSegundo) : safeNumber(amount2);
+  const defaultSplit = paymentMeta.pagoDividido === true || split || defaultAmount2 > 0;
+
+  modal(`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div><h3>Confirmar forma de pago</h3><p class="muted" style="margin:0">El registro ya está guardado. Confirma el método para completar la información de pago.</p></div>
+      <button class="btn btn-soft btn-sm" id="closePaymentModal" type="button" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="payment-modal-summary">
+      <div><span class="muted">Cliente</span><b>${escapeHtml(clientName || 'General')}</b></div>
+      <div><span class="muted">Total</span><b>${money(total)}</b></div>
+      <div><span class="muted">Recibido</span><b>${money(defaultAmount1 + defaultAmount2)}</b></div>
+      <div><span class="muted">Saldo pendiente</span><b>${money(balance)}</b></div>
+    </div>
+    <div class="form-grid two">
+      <div class="field"><label for="paymentMethod1">Forma de pago</label><select id="paymentMethod1"><option value="" ${!defaultMethod1?'selected':''}>Selecciona...</option>${PAYMENT_METHODS.map(p=>`<option ${p===defaultMethod1?'selected':''}>${p}</option>`).join('')}</select></div>
+      <div class="field"><label for="paymentAmount1">Monto recibido</label><input id="paymentAmount1" type="number" min="0" step="0.01" value="${defaultAmount1}" readonly /></div>
+      <div class="field full"><label class="pill" style="justify-content:flex-start"><input id="paymentSplit" type="checkbox" style="width:auto" ${defaultSplit?'checked':''} disabled /> Pago dividido en dos métodos</label></div>
+      <div class="field payment-split-field ${defaultSplit?'':'hidden'}"><label for="paymentMethod2">Segundo método</label><select id="paymentMethod2"><option value="" ${!defaultMethod2?'selected':''}>Selecciona...</option>${PAYMENT_METHODS.map(p=>`<option ${p===defaultMethod2?'selected':''}>${p}</option>`).join('')}</select></div>
+      <div class="field payment-split-field ${defaultSplit?'':'hidden'}"><label for="paymentAmount2">Monto segundo método</label><input id="paymentAmount2" type="number" min="0" step="0.01" value="${defaultAmount2}" readonly /></div>
+    </div>
+    <div class="calendar-form-note" id="paymentStatusNote" style="margin-top:12px">${persistenceWarning?'El registro ya está guardado, pero Firestore no permitió guardar el estado pendiente. Revisa las reglas de acceso de las colecciones nuevas.':'Si cierras esta ventana sin confirmar, el registro permanecerá guardado con estado <b>Pago pendiente</b>. Podrás completar el pago desde el historial.'}</div>
+    <div class="modal-actions">
+      <button class="btn btn-soft" id="printPaymentInvoice" type="button"><i data-lucide="printer"></i> Imprimir factura</button>
+      <button class="btn btn-primary" id="confirmPaymentMethod" type="button"><i data-lucide="check"></i> Confirmar forma de pago</button>
+    </div>
+  `);
+  $('#modalRoot .modal')?.classList.add('calendar-modal');
+  $('#closePaymentModal').addEventListener('click', closeModal);
+  $('#modalRoot .modal-backdrop')?.addEventListener('click', ev => { if (ev.target.classList.contains('modal-backdrop')) closeModal(); });
+  $('#paymentSplit').addEventListener('change', () => {
+    $$('.payment-split-field').forEach(el => el.classList.toggle('hidden', !$('#paymentSplit').checked));
+  });
+  $('#printPaymentInvoice').addEventListener('click', () => {
+    const draft = buildPaymentDraftFromModal();
+    printBusinessInvoice({
+      documentLabel:type==='factura'?'Factura':'Factura de servicio', documentNumber,
+      recordId, dateLabel, items, serviceDescription, roomName, clientName, cedula, phone,
+      guestCount, quantity:guestCount||1, unitValue:guestCount>0?safeNumber(total)/safeNumber(guestCount):safeNumber(total), total, amountReceived:draft.amount1+draft.amount2, balance,
+      notes
+    }, draft.validSelection ? { payments:draft.payments, formaPago:(draft.split && draft.amount2>0)?'Mixto':draft.method1 } : null);
+  });
+  $('#confirmPaymentMethod').addEventListener('click', async () => {
+    const draft = buildPaymentDraftFromModal();
+    if (!draft.method1) { toast('Selecciona una forma de pago.', 'error'); return; }
+    if (draft.split && draft.amount2 > 0 && !draft.method2) { toast('Selecciona el segundo método de pago.', 'error'); return; }
+    try {
+      await collection.doc(docId).set({
+        tipoRegistro:type, registroId:recordId,
+        estado:'confirmado', formaPago:(draft.split && draft.amount2>0)?'Mixto':draft.method1,
+        pagoDividido:draft.split && draft.amount2>0, pagos:draft.payments,
+        montoRecibido:draft.amount1+draft.amount2, montoPrimero:draft.amount1,
+        montoSegundo:draft.amount2, saldoPendiente:safeNumber(balance),
+        confirmedAt:serverNow(), updatedAt:serverNow(), confirmadoPor:currentUser?.email || ''
+      }, {merge:true});
+      const statusNote=$('#paymentStatusNote');
+      if(statusNote)statusNote.innerHTML='<b>Forma de pago confirmada.</b> Ya puedes imprimir la factura o cerrar esta ventana.';
+      const confirmButton=$('#confirmPaymentMethod');
+      if(confirmButton){confirmButton.disabled=true;confirmButton.innerHTML='<i data-lucide="check-check"></i> Pago confirmado';initIcons();}
+      $('#paymentMethod1').disabled=true;
+      if($('#paymentMethod2'))$('#paymentMethod2').disabled=true;
+      toast('Forma de pago confirmada');
+    } catch (err) { showError(err, 'No fue posible confirmar la forma de pago'); }
+  });
+}
+
+function openPendingPaymentFromRecord(record, type, paymentMap={}) {
+  const isInvoice = type === 'factura';
+  const meta = getPaymentMeta(type, record.id, paymentMap);
+  const amount1 = meta?.montoPrimero ?? meta?.montoRecibido ?? record.totalPagado ?? record.valorPagado ?? record.valor ?? 0;
+  const amount2 = meta?.montoSegundo ?? 0;
+  openPaymentModal({
+    type, recordId:record.id, total:record.totalFactura ?? record.valorTotal ?? record.total ?? 0,
+    amount1, amount2, split:meta?.pagoDividido ?? record.pagoDividido,
+    clientName:record.clienteNombre || 'General',
+    documentNumber:isInvoice ? (record.facturaNumero || '-') : (record.numeroRegistro || record.id),
+    dateLabel:localDateTime(getDocDate(record) || new Date()),
+    items:record.items || [], serviceDescription:record.servicioDescripcion || record.descripcion || '',
+    roomName:record.habitacionNombre || '', cedula:record.cedula || '',
+    guestCount:record.cantidadHuespedes || 0,
+    balance:record.saldoPendiente ?? Math.max(safeNumber(record.totalFactura ?? record.valorTotal)-safeNumber(amount1)-safeNumber(amount2),0),
+    existingMeta:meta
+  });
+}
+
+/* ============================================================
+   NUEVAS FUNCIONES: calendario hotelero de reservas
+   ============================================================ */
+function calendarReservationRange(reservation) {
+  return { start:reservation.fechaEntrada, end:reservation.fechaSalida };
+}
+
+function getActiveRoomRange(room, guestRecords=[], guestDetails={}) {
+  if (room?.estado !== 'ocupada') return null;
+  if (!room.estadiaActiva) return { start:localDateInput(new Date()), end:null, name:'Habitación ocupada', active:true };
+  const stay = room.estadiaActiva;
+  const linkedRecord = guestRecords.find(record=>record.id===stay.registroId) || null;
+  const linkedDetail = linkedRecord ? (guestDetails[linkedRecord.id] || {}) : {};
+  const guestName = linkedRecord?.clienteNombre || stay.clienteNombre || 'Huésped actual';
+  const guestCount = safeNumber(linkedDetail.cantidadHuespedes) || 1;
+  const guestPhone = linkedDetail.telefono || '';
+  const checkInDate = stay.checkIn?.toDate ? stay.checkIn.toDate() : (stay.checkIn ? new Date(stay.checkIn) : new Date());
+  const exitDate = stay.expiresAt?.toDate ? stay.expiresAt.toDate() : (stay.expiresAt ? new Date(stay.expiresAt) : null);
+  const start = localDateInput(checkInDate);
+  if (!exitDate || Number.isNaN(exitDate.getTime())) return { start, end:null, name:guestName, people:guestCount, phone:guestPhone, active:true };
+  let end = localDateInput(exitDate);
+  if (end <= start) end = addDaysISO(start, 1);
+  return { start, end, name:guestName, people:guestCount, phone:guestPhone, active:true, exitDate };
+}
+
+function reservationConflict(roomId, start, end, reservations, rooms, excludeId=null) {
+  const room = rooms.find(r => r.id === roomId);
+  const active = getActiveRoomRange(room);
+  if (active) {
+    const activeEnd = active.end || '9999-12-31';
+    if (start < activeEnd && end > active.start) {
+      return { name:active.name, start:active.start, end:active.end || 'Sin salida definida', kind:'ocupación actual' };
+    }
+  }
+  const conflict = reservations.find(r => r.id !== excludeId && r.estado === 'reservada' && r.habitacionId === roomId && start < r.fechaSalida && end > r.fechaEntrada);
+  return conflict ? { name:conflict.clienteNombre || 'Reserva', start:conflict.fechaEntrada, end:conflict.fechaSalida, kind:'reserva' } : null;
+}
+
+function renderCalendario() {
+  let rooms = [];
+  let services = [];
+  let reservations = [];
+  let guestRegistrations = [];
+  let guestDetails = {};
+  let calendarStart = localDateInput(new Date());
+  let windowDays = 14;
+  let showCancelledHistory = false;
+  let dragState = null;
+  let suppressCalendarClick = false;
+
+  setContent(`
+    ${sectionIntro('Calendario hotelero', 'Planifica reservas, controla ocupación y registra llegadas desde un tablero PMS.')}
+    <div class="calendar-summary" id="calendarSummary"></div>
+    <div class="card">
+      <div class="calendar-toolbar">
+        <div class="field"><label>Fecha de inicio</label><input id="calendarDate" type="date" min="${localDateInput(new Date())}" value="${calendarStart}" /></div>
+        <div class="field"><label>Ventana</label><select id="calendarWindow"><option value="7">7 días</option><option value="14" selected>14 días</option><option value="30">30 días</option></select></div>
+        <button class="btn btn-soft" id="calendarToday" type="button"><i data-lucide="calendar-check"></i> Hoy</button>
+        <button class="btn btn-soft" id="calendarPrev" type="button" title="Semana anterior"><i data-lucide="chevron-left"></i></button>
+        <button class="btn btn-soft" id="calendarNext" type="button" title="Semana siguiente"><i data-lucide="chevron-right"></i></button>
+        <div class="field" style="min-width:min(100%,220px);flex:1"><label>Buscar huésped</label><input id="calendarSearch" type="search" placeholder="Nombre, cédula o teléfono" /></div>
+        <div class="field"><label>Tipo de habitación</label><select id="calendarTypeFilter"><option value="">Todos los tipos</option></select></div>
+        <div class="field"><label>Estado de hoy</label><select id="calendarStatusFilter"><option value="">Todos</option><option value="libre">Libre</option><option value="reservada">Reservada</option><option value="ocupada">Ocupada</option></select></div>
+        <button class="btn btn-soft" id="calendarCancelledHistory" type="button"><i data-lucide="archive"></i> Canceladas</button>
+      </div>
+      <div class="calendar-legend">
+        <span><i class="legend-dot" style="background:#fff;border:1px solid #cbd5e1"></i> Libre</span>
+        <span><i class="legend-dot" style="background:#dbeafe;border:1px solid #93c5fd"></i> Reservada</span>
+        <span><i class="legend-dot" style="background:#fee2e2;border:1px solid #fca5a5"></i> Ocupada</span>
+        <span><i class="legend-dot" style="background:#e5e7eb;border:1px solid #cbd5e1"></i> Cancelada (historial)</span>
+      </div>
+      <div id="calendarBoard"></div>
+    </div>
+  `);
+
+  const visibleReservations = () => reservations.filter(r => r.estado === 'reservada' && r.fechaSalida > calendarStart && r.fechaEntrada < addDaysISO(calendarStart, windowDays));
+  const getRoomTodayState = room => {
+    if (room.estado === 'ocupada') return 'ocupada';
+    const today = localDateInput(new Date());
+    if (reservations.some(r => r.estado === 'reservada' && r.habitacionId === room.id && r.fechaEntrada <= today && r.fechaSalida > today && !Object.values(guestDetails).some(detail=>detail.reservaId===r.id))) return 'reservada';
+    return 'libre';
+  };
+
+  const renderSummary = () => {
+    const today = localDateInput(new Date());
+    const occupied = rooms.filter(r => r.estado === 'ocupada').length;
+    const reservedRoomIds = new Set(reservations.filter(r => r.estado === 'reservada' && r.fechaEntrada <= today && r.fechaSalida > today && !Object.values(guestDetails).some(detail=>detail.reservaId===r.id) && !rooms.some(room => room.id === r.habitacionId && room.estado === 'ocupada')).map(r=>r.habitacionId));
+    const reserved = reservedRoomIds.size;
+    const arrivals = reservations.filter(r => r.estado === 'reservada' && r.fechaEntrada === today).length;
+    const free = Math.max(rooms.length - occupied - reserved, 0);
+    $('#calendarSummary').innerHTML = `
+      <div class="card"><span class="muted mini">Habitaciones libres hoy</span><div class="metric-value">${free}</div></div>
+      <div class="card"><span class="muted mini">Ocupadas hoy</span><div class="metric-value">${occupied}</div></div>
+      <div class="card"><span class="muted mini">Reservadas hoy</span><div class="metric-value">${reserved}</div></div>
+      <div class="card"><span class="muted mini">Llegadas previstas hoy</span><div class="metric-value">${arrivals}</div></div>`;
+  };
+
+  const renderBoard = () => {
+    if (!$('#calendarBoard')) return;
+    const today = localDateInput(new Date());
+    const endWindow = addDaysISO(calendarStart, windowDays);
+    const dates = Array.from({length:windowDays}, (_,i)=>addDaysISO(calendarStart,i));
+    const query = normalizeSearchText($('#calendarSearch').value || '');
+    const typeFilter = $('#calendarTypeFilter').value;
+    const statusFilter = $('#calendarStatusFilter').value;
+    const filteredRooms = rooms.filter(room => {
+      const type = room.tipoHabitacion || room.tipo || 'Sin tipo';
+      return (!typeFilter || type === typeFilter) && (!statusFilter || getRoomTodayState(room) === statusFilter);
+    });
+    const cols = `var(--calendar-room-col,176px) repeat(${windowDays},var(--calendar-day-col,94px))`;
+    const header = `<div class="calendar-grid" style="grid-template-columns:${cols}">
+      <div class="cal-corner">Habitación</div>
+      ${dates.map((date,idx)=>{
+        const weekday = new Intl.DateTimeFormat('es-CO',{weekday:'short',timeZone:'America/Bogota'}).format(dateFromISO(date)).replace('.','');
+        const month = new Intl.DateTimeFormat('es-CO',{month:'short',timeZone:'America/Bogota'}).format(dateFromISO(date)).replace('.','');
+        const previousMonth = idx ? dates[idx-1].slice(5,7) : '';
+        const showMonth = idx===0 || previousMonth !== date.slice(5,7);
+        const weekend = [0,6].includes(dateFromISO(date).getUTCDay());
+        return `<div class="cal-date-head ${date===today?'today':''} ${weekend?'weekend':''}"><span>${escapeHtml(weekday)}</span><strong>${Number(date.slice(8,10))}</strong><small>${showMonth?escapeHtml(month):'&nbsp;'}</small></div>`;
+      }).join('')}
+      ${filteredRooms.map(room=>{
+        const roomType = room.tipoHabitacion || room.tipo || 'Sin tipo';
+        const activeRange = getActiveRoomRange(room,guestRegistrations,guestDetails);
+        const activeStay = activeRange && activeRange.start < endWindow && (!activeRange.end || activeRange.end > calendarStart);
+        const bars = [];
+        if (activeStay) {
+          const barStart = activeRange.start < calendarStart ? calendarStart : activeRange.start;
+          const actualEnd = activeRange.end || endWindow;
+          // Se representa visualmente el día de salida; la validación de cruces conserva la salida exclusiva.
+          const visualEnd = actualEnd;
+          const barEnd = visualEnd > endWindow ? endWindow : visualEnd;
+          const left = Math.max(0,diffDaysISO(calendarStart,barStart));
+          const span = Math.max(1,Math.min(windowDays-left,diffDaysISO(barStart,barEnd)));
+          bars.push(`<button class="cal-reservation occupied ${activeRange.start<calendarStart?'continues':''}" style="left:calc(${left} * var(--calendar-day-col,94px) + 4px);width:calc(${span} * var(--calendar-day-col,94px) - 8px)" type="button" title="${escapeHtml(activeRange.name)} · ${escapeHtml(activeRange.phone||'Sin teléfono')} · ${activeRange.people||1} personas · Ocupada" data-active-room="${room.id}"><span class="cal-bar-text">${escapeHtml(activeRange.name)}</span><span class="cal-bar-people">${activeRange.people||1} pers.</span></button>`);
+        }
+        reservations.filter(r=>r.habitacionId===room.id && r.estado==='reservada' && r.fechaSalida>calendarStart && r.fechaEntrada<endWindow && !Object.values(guestDetails).some(detail=>detail.reservaId===r.id)).forEach(r=>{
+          const barStart = r.fechaEntrada < calendarStart ? calendarStart : r.fechaEntrada;
+          const barEnd = r.fechaSalida > endWindow ? endWindow : r.fechaSalida;
+          const left = Math.max(0,diffDaysISO(calendarStart,barStart));
+          const span = Math.max(1,Math.min(windowDays-left,diffDaysISO(barStart,barEnd)));
+          const haystack = normalizeSearchText(`${r.clienteNombre||''} ${r.cedula||''} ${r.telefono||''}`);
+          const highlighted = query && haystack.includes(query);
+          const title = `${r.clienteNombre||'Sin nombre'} · ${r.telefono||'Sin teléfono'} · ${r.fechaEntrada} a ${r.fechaSalida} · ${r.cantidadPersonas||1} personas · Saldo ${money(r.saldoPendiente||0)}`;
+          bars.push(`<button class="cal-reservation reserved ${r.fechaEntrada<calendarStart?'continues':''} ${highlighted?'cal-highlight':''}" style="left:calc(${left} * var(--calendar-day-col,94px) + 4px);width:calc(${span} * var(--calendar-day-col,94px) - 8px)" type="button" title="${escapeHtml(title)}" data-reservation-id="${r.id}"><span class="cal-bar-text">${escapeHtml(r.clienteNombre||'Reserva')}</span><span class="cal-bar-people">${safeNumber(r.cantidadPersonas)||1} pers.</span></button>`);
+        });
+        const cells = dates.map(date=>`<div class="cal-cell ${date===today?'today':''} ${[0,6].includes(dateFromISO(date).getUTCDay())?'weekend':''}" data-calendar-cell data-room-id="${room.id}" data-date="${date}"></div>`).join('');
+        return `<div class="cal-room-row" style="display:contents"><div class="cal-room-label"><strong>${escapeHtml(room.nombre||'Habitación')}</strong><small>${escapeHtml(roomType)}</small></div><div class="cal-days-row" data-days-room="${room.id}" style="grid-column:span ${windowDays};grid-template-columns:repeat(${windowDays},var(--calendar-day-col,94px))">${cells}${bars.join('')}</div></div>`;
+      }).join('')}
+    </div>`;
+    $('#calendarBoard').innerHTML = filteredRooms.length
+      ? `<div class="calendar-scroll"><div style="min-width:max-content">${header}</div></div>`
+      : `<div class="calendar-scroll"><div class="calendar-empty">${rooms.length?'No hay habitaciones que coincidan con los filtros.':'Crea habitaciones en la sección Habitaciones para comenzar a reservar.'}</div></div>`;
+
+    $$('[data-calendar-cell]').forEach(cell => {
+      cell.addEventListener('click', () => {
+        if (suppressCalendarClick) { suppressCalendarClick=false; return; }
+        const room = rooms.find(r=>r.id===cell.dataset.roomId);
+        if (!room) return;
+        const date = cell.dataset.date;
+        openCalendarReservationModal({ room, start:date, end:addDaysISO(date,1) });
+      });
+      cell.addEventListener('pointerdown', ev => {
+        if (ev.pointerType==='mouse' && ev.button!==0) return;
+        dragState = { roomId:cell.dataset.roomId, start:cell.dataset.date, end:cell.dataset.date, moved:false };
+      });
+      cell.addEventListener('pointerenter', () => {
+        if (dragState && dragState.roomId===cell.dataset.roomId) {
+          dragState.end=cell.dataset.date;
+          dragState.moved = dragState.start !== dragState.end;
+          const start = dragState.start < dragState.end ? dragState.start : dragState.end;
+          const end = dragState.start < dragState.end ? dragState.end : dragState.start;
+          $$('[data-calendar-cell]').forEach(item=>item.classList.toggle('selected', item.dataset.roomId===dragState.roomId && item.dataset.date>=start && item.dataset.date<=end));
+        }
+      });
+    });
+    const scroll = $('.calendar-scroll');
+    scroll?.addEventListener('pointerup', ev => {
+      if (!dragState) return;
+      const state = dragState;
+      dragState = null;
+      $$('[data-calendar-cell]').forEach(item=>item.classList.remove('selected'));
+      if (!state.moved) return;
+      const target = document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-calendar-cell]');
+      const endDate = target && target.dataset.roomId===state.roomId ? target.dataset.date : state.end;
+      const first = state.start < endDate ? state.start : endDate;
+      const last = state.start < endDate ? endDate : state.start;
+      suppressCalendarClick = true;
+      const room = rooms.find(r=>r.id===state.roomId);
+      if (room) openCalendarReservationModal({ room, start:first, end:addDaysISO(last,1) });
+      setTimeout(()=>{ suppressCalendarClick=false; },250);
+    });
+    $$('[data-reservation-id]').forEach(btn=>btn.addEventListener('click',()=>{
+      const reservation = reservations.find(r=>r.id===btn.dataset.reservationId);
+      if (reservation) openCalendarReservationDetail(reservation);
+    }));
+    $$('[data-active-room]').forEach(btn=>btn.addEventListener('click',()=>{
+      const room=rooms.find(r=>r.id===btn.dataset.activeRoom);
+      if(room) openRoomPanel(room);
+    }));
+    $$('.cal-highlight').forEach(el=>{ el.style.outline='2px solid var(--warning)'; el.style.outlineOffset='1px'; });
+    initIcons();
+  };
+
+  const render = () => { renderSummary(); renderBoard(); };
+  const refreshDateBounds = () => {
+    const today = localDateInput(new Date());
+    $('#calendarDate').min = today;
+    if (calendarStart < today) calendarStart = today;
+    $('#calendarDate').value = calendarStart;
+    $('#calendarPrev').disabled = addDaysISO(calendarStart,-7) < today;
+    render();
+  };
+
+  $('#calendarToday').addEventListener('click',()=>{calendarStart=localDateInput(new Date());refreshDateBounds();});
+  $('#calendarPrev').addEventListener('click',()=>{calendarStart=addDaysISO(calendarStart,-7);refreshDateBounds();});
+  $('#calendarNext').addEventListener('click',()=>{calendarStart=addDaysISO(calendarStart,7);refreshDateBounds();});
+  $('#calendarDate').addEventListener('change',()=>{
+    const today=localDateInput(new Date());
+    calendarStart=$('#calendarDate').value < today ? today : $('#calendarDate').value;
+    refreshDateBounds();
+  });
+  $('#calendarWindow').addEventListener('change',()=>{windowDays=Number($('#calendarWindow').value)||14;render();});
+  ['calendarSearch','calendarTypeFilter','calendarStatusFilter'].forEach(id=>$('#'+id).addEventListener(id==='calendarSearch'?'input':'change',renderBoard));
+  $('#calendarCancelledHistory').addEventListener('click',()=>openCancelledReservationsHistory(reservations));
+
+  addUnsub(db.collection('habitaciones').onSnapshot(snap=>{
+    rooms=snap.docs.map(doc=>({id:doc.id,...doc.data()})).sort((a,b)=>(a.nombre||'').localeCompare(b.nombre||'',undefined,{numeric:true}));
+    const types=[...new Set(rooms.map(r=>r.tipoHabitacion||r.tipo||'Sin tipo'))].sort();
+    const current=$('#calendarTypeFilter').value;
+    $('#calendarTypeFilter').innerHTML='<option value="">Todos los tipos</option>'+types.map(t=>`<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+    if(types.includes(current)) $('#calendarTypeFilter').value=current;
+    render();
+  },err=>showError(err,'No fue posible cargar las habitaciones')));
+  addUnsub(db.collection('servicios').onSnapshot(snap=>{services=snap.docs.map(doc=>({id:doc.id,...doc.data()})).filter(s=>s.requiereHabitacion!==false); }));
+  addUnsub(db.collection(NEW_COLLECTIONS.reservations).onSnapshot(snap=>{reservations=snap.docs.map(doc=>({id:doc.id,...doc.data()}));render();},err=>showError(err,'No fue posible cargar las reservas')));
+  // Lectura únicamente: el calendario usa los registros actuales para identificar al huésped alojado.
+  addUnsub(db.collection('registros').onSnapshot(snap=>{guestRegistrations=snap.docs.map(doc=>({id:doc.id,...doc.data()}));render();},err=>showError(err,'No fue posible consultar los registros de huéspedes')));
+  addUnsub(db.collection(NEW_COLLECTIONS.guestDetails).onSnapshot(snap=>{guestDetails=paymentMapFromDocs(snap.docs);render();},err=>showError(err,'No fue posible consultar los detalles de huéspedes')));
+  let lastToday=localDateInput(new Date());
+  activeIntervals.push(setInterval(()=>{const today=localDateInput(new Date());if(today!==lastToday){lastToday=today;calendarStart=today;refreshDateBounds();}},60000));
+  refreshDateBounds();
+
+  async function openCalendarReservationModal({room,start,end,reservation=null}) {
+    const today=localDateInput(new Date());
+    const editing=!!reservation;
+    const source=reservation||{};
+    const serviceOptions=services.map(s=>`<option value="${s.id}" ${s.id===(source.servicioId||'')?'selected':''}>${escapeHtml(s.descripcion)} · ${money(s.valor)}</option>`).join('');
+    modal(`
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><h3>${editing?'Editar reserva':'Nueva reserva'}</h3><p class="muted" style="margin:0">Habitación ${escapeHtml(room.nombre)}</p></div><button class="btn btn-soft btn-sm" id="closeCalendarReservation" type="button"><i data-lucide="x"></i></button></div>
+      <div class="form-grid two" style="margin-top:16px">
+        <div class="field"><label>Habitación</label><input value="${escapeHtml(room.nombre)}" readonly /></div>
+        <div class="field"><label>Servicio</label><select id="reservationService"><option value="">Selecciona...</option>${serviceOptions}</select></div>
+        <div class="field"><label>Fecha de entrada</label><input id="reservationStart" type="date" min="${editing && source.fechaEntrada && source.fechaEntrada<today ? source.fechaEntrada : today}" value="${source.fechaEntrada||start}" /></div>
+        <div class="field"><label>Fecha de salida</label><input id="reservationEnd" type="date" min="${today}" value="${source.fechaSalida||end}" /></div>
+        <div class="field"><label>Noches</label><input id="reservationNights" readonly /></div>
+        <div class="field"><label>Nombre del huésped</label><input id="reservationGuest" value="${escapeHtml(source.clienteNombre||'')}" /></div>
+        <div class="field"><label>Cédula</label><input id="reservationCedula" value="${escapeHtml(source.cedula||'')}" /></div>
+        <div class="field"><label>Teléfono</label><input id="reservationPhone" type="tel" value="${escapeHtml(source.telefono||'')}" /></div>
+        <div class="field"><label>Cantidad de personas</label><input id="reservationPeople" type="number" min="1" step="1" value="${safeNumber(source.cantidadPersonas)||1}" /></div>
+        <div class="field"><label>Valor total</label><input id="reservationTotal" type="number" min="0" step="0.01" value="${source.valorTotal??''}" /></div>
+        <div class="field"><label>Abono / anticipo</label><input id="reservationDeposit" type="number" min="0" step="0.01" value="${source.abono??0}" /></div>
+        <div class="field"><label>Saldo pendiente</label><input id="reservationBalance" readonly /></div>
+        <div class="field full"><label>Observaciones</label><textarea id="reservationNotes">${escapeHtml(source.observaciones||'')}</textarea></div>
+      </div>
+      <div class="modal-actions"><button class="btn btn-soft" id="cancelCalendarReservation" type="button">Cerrar</button><button class="btn btn-primary" id="saveCalendarReservation" type="button"><i data-lucide="save"></i> ${editing?'Guardar cambios':'Guardar reserva'}</button></div>
+    `);
+    $('#modalRoot .modal')?.classList.add('calendar-modal');
+    const serviceSelect=$('#reservationService');
+    const serviceSelected=()=>services.find(s=>s.id===serviceSelect.value);
+    const updateNights=()=>{
+      const n=diffDaysISO($('#reservationStart').value,$('#reservationEnd').value);
+      $('#reservationNights').value=Number.isFinite(n)&&n>0?`${n} ${n===1?'noche':'noches'}`:'—';
+    };
+    const updateBalance=()=>{
+      const total=parseMoney($('#reservationTotal').value);
+      const deposit=parseMoney($('#reservationDeposit').value);
+      $('#reservationBalance').value=money(Math.max(total-deposit,0));
+    };
+    serviceSelect.addEventListener('change',()=>{
+      const service=serviceSelected();
+      if(service && !$('#reservationTotal').dataset.edited) $('#reservationTotal').value=safeNumber(service.valor);
+      updateBalance();
+    });
+    $('#reservationTotal').addEventListener('input',()=>{$('#reservationTotal').dataset.edited='1';updateBalance();});
+    $('#reservationDeposit').addEventListener('input',updateBalance);
+    $('#reservationStart').addEventListener('change',updateNights);
+    $('#reservationEnd').addEventListener('change',updateNights);
+    $('#closeCalendarReservation').addEventListener('click',closeModal);
+    $('#cancelCalendarReservation').addEventListener('click',closeModal);
+    $('#modalRoot .modal-backdrop')?.addEventListener('click',ev=>{if(ev.target.classList.contains('modal-backdrop'))closeModal();});
+    const selectedService=serviceSelected();
+    if(!editing && selectedService && !$('#reservationTotal').value) $('#reservationTotal').value=safeNumber(selectedService.valor);
+    updateNights();updateBalance();
+    $('#saveCalendarReservation').addEventListener('click',async()=>{
+      const fechaEntrada=$('#reservationStart').value;
+      const fechaSalida=$('#reservationEnd').value;
+      const servicio=serviceSelected();
+      const clienteNombre=$('#reservationGuest').value.trim();
+      const cedula=$('#reservationCedula').value.trim();
+      const telefono=$('#reservationPhone').value.trim();
+      const cantidadPersonas=Math.max(1,Math.floor(safeNumber($('#reservationPeople').value)));
+      const valorTotal=parseMoney($('#reservationTotal').value);
+      const abono=parseMoney($('#reservationDeposit').value);
+      if(!fechaEntrada||!fechaSalida||!servicio||!clienteNombre||!cantidadPersonas||valorTotal<=0){toast('Completa habitación, fechas, servicio, huésped y cantidad de personas.','error');return;}
+      if(!editing && fechaEntrada<today){toast('La fecha de entrada no puede ser anterior a hoy.','error');return;}
+      if(fechaSalida<=fechaEntrada){toast('La fecha de salida debe ser posterior a la entrada.','error');return;}
+      if(abono<0||abono>valorTotal){toast('El abono no puede ser negativo ni superar el valor total.','error');return;}
+      const conflict=reservationConflict(room.id,fechaEntrada,fechaSalida,reservations,rooms,reservation?.id||null);
+      if(conflict){toast(`Cruce con ${conflict.kind}: ${conflict.name} (${conflict.start} a ${conflict.end}).`,'error');return;}
+      const data={
+        habitacionId:room.id,habitacionNombre:room.nombre,
+        fechaEntrada,fechaSalida,servicioId:servicio.id,servicioDescripcion:servicio.descripcion,
+        clienteNombre,cedula,telefono,cantidadPersonas,valorTotal,abono,
+        saldoPendiente:Math.max(valorTotal-abono,0),observaciones:$('#reservationNotes').value.trim(),
+        estado:'reservada',updatedAt:serverNow(),actualizadoPor:currentUser?.email||''
+      };
+      try{
+        if(editing) await db.collection(NEW_COLLECTIONS.reservations).doc(reservation.id).set(data,{merge:true});
+        else await db.collection(NEW_COLLECTIONS.reservations).add({...data,createdAt:serverNow(),creadoPor:currentUser?.email||''});
+        closeModal();toast(editing?'Reserva actualizada':'Reserva guardada');
+      }catch(err){showError(err,'No fue posible guardar la reserva');}
+    });
+  }
+
+  function openCalendarReservationDetail(reservation) {
+    const room=rooms.find(r=>r.id===reservation.habitacionId);
+    modal(`
+      <div style="display:flex;justify-content:space-between;gap:12px"><div><h3>${escapeHtml(reservation.clienteNombre||'Reserva')}</h3><p class="muted" style="margin:0">Habitación ${escapeHtml(reservation.habitacionNombre||room?.nombre||'-')}</p></div><button class="btn btn-soft btn-sm" id="closeReservationDetail" type="button"><i data-lucide="x"></i></button></div>
+      <div class="payment-modal-summary" style="margin-top:16px">
+        <div><span class="muted">Entrada</span><b>${formatISODate(reservation.fechaEntrada,{day:'numeric',month:'long',year:'numeric'})}</b></div>
+        <div><span class="muted">Salida</span><b>${formatISODate(reservation.fechaSalida,{day:'numeric',month:'long',year:'numeric'})}</b></div>
+        <div><span class="muted">Servicio</span><b>${escapeHtml(reservation.servicioDescripcion||'-')}</b></div>
+        <div><span class="muted">Teléfono</span><b>${escapeHtml(reservation.telefono||'-')}</b></div>
+        <div><span class="muted">Cédula</span><b>${escapeHtml(reservation.cedula||'-')}</b></div>
+        <div><span class="muted">Personas</span><b>${safeNumber(reservation.cantidadPersonas)||1}</b></div>
+        <div><span class="muted">Valor total</span><b>${money(reservation.valorTotal)}</b></div>
+        <div><span class="muted">Abono</span><b>${money(reservation.abono)}</b></div>
+        <div><span class="muted">Saldo pendiente</span><b>${money(reservation.saldoPendiente)}</b></div>
+        <div><span class="muted">Observaciones</span><b>${escapeHtml(reservation.observaciones||'-')}</b></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-soft" id="closeReservationDetailBottom" type="button">Cerrar</button>
+        <button class="btn btn-warning" id="editReservation" type="button"><i data-lucide="pencil"></i> Editar</button>
+        <button class="btn btn-danger" id="cancelReservation" type="button"><i data-lucide="ban"></i> Cancelar reserva</button>
+        <button class="btn btn-primary" id="registerReservationArrival" type="button"><i data-lucide="log-in"></i> Registrar llegada</button>
+      </div>
+    `);
+    $('#closeReservationDetail').addEventListener('click',closeModal);
+    $('#closeReservationDetailBottom').addEventListener('click',closeModal);
+    $('#editReservation').addEventListener('click',()=>{closeModal();if(room)openCalendarReservationModal({room,start:reservation.fechaEntrada,end:reservation.fechaSalida,reservation});});
+    $('#cancelReservation').addEventListener('click',async()=>{
+      if(!confirm(`¿Cancelar la reserva de ${reservation.clienteNombre||'este huésped'}?`))return;
+      try{await db.collection(NEW_COLLECTIONS.reservations).doc(reservation.id).set({estado:'cancelada',cancelledAt:serverNow(),cancelledBy:currentUser?.email||'',updatedAt:serverNow()},{merge:true});closeModal();toast('Reserva cancelada. Se conserva en el historial.');}
+      catch(err){showError(err,'No fue posible cancelar la reserva');}
+    });
+    $('#registerReservationArrival').addEventListener('click',()=>{
+      calendarArrivalDraft={reservationId:reservation.id,roomId:reservation.habitacionId,serviceId:reservation.servicioId,clienteNombre:reservation.clienteNombre,cedula:reservation.cedula,telefono:reservation.telefono,cantidadPersonas:reservation.cantidadPersonas,valorTotal:reservation.valorTotal,abono:reservation.abono};
+      closeModal();navigate('registro-huespedes');
+      toast('Datos de la reserva cargados. Confirma el registro de llegada.');
+    });
+  }
+
+  function openCancelledReservationsHistory(allReservations) {
+    const cancelled=allReservations.filter(r=>r.estado==='cancelada').sort((a,b)=>(b.fechaEntrada||'').localeCompare(a.fechaEntrada||''));
+    modal(`<div style="display:flex;justify-content:space-between;gap:12px"><div><h3>Historial de reservas canceladas</h3><p class="muted" style="margin:0">Las reservas canceladas no ocupan espacio en el calendario.</p></div><button class="btn btn-soft btn-sm" id="closeCancelledHistory" type="button"><i data-lucide="x"></i></button></div>
+      ${cancelled.length?`<div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Huésped</th><th>Habitación</th><th>Entrada</th><th>Salida</th><th>Teléfono</th></tr></thead><tbody>${cancelled.map(r=>`<tr><td>${escapeHtml(r.clienteNombre||'-')}</td><td>${escapeHtml(r.habitacionNombre||'-')}</td><td>${escapeHtml(r.fechaEntrada||'-')}</td><td>${escapeHtml(r.fechaSalida||'-')}</td><td>${escapeHtml(r.telefono||'-')}</td></tr>`).join('')}</tbody></table></div>`:emptyState('Todavía no hay reservas canceladas.')}
+      <div class="modal-actions"><button class="btn btn-soft" id="closeCancelledHistoryBottom" type="button">Cerrar</button></div>`);
+    $('#closeCancelledHistory').addEventListener('click',closeModal);
+    $('#closeCancelledHistoryBottom').addEventListener('click',closeModal);
+  }
+}
+
+
 /* =========================
    20. MAPA DE RENDERIZADO DIFERIDO
    ========================= */
 const SECTION_RENDERERS = {
   'dashboard': renderDashboard,
   'habitaciones': renderHabitaciones,
+  'calendario': renderCalendario,
   'clientes': renderClientes,
   'registro-huespedes': renderRegistroHuespedes,
   'historial-registros': renderHistorialRegistros,
@@ -2515,7 +3398,8 @@ const SECTION_RENDERERS = {
   'inventario': renderInventario,
   'productos': renderProductos,
   'servicios': renderServicios,
-  'cartera': renderCartera
+  'cartera': renderCartera,
+  'configuracion': renderConfiguracion
 };
 
 initIcons();
