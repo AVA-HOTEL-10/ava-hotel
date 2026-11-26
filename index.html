@@ -393,6 +393,73 @@
       .calendar-toolbar .btn { flex:1 1 auto; }
       .calendar-modal { width:100%; max-width:none; max-height:calc(100dvh - 20px); overflow:auto; }
     }
+
+    /* MEJORA CALENDARIO SCROLL: solo afecta a las ventanas de reservas del Calendario. */
+    #modalRoot .ava-cal-backdrop {
+      /* Conserva el centrado original y adapta el alto al teclado virtual. */
+      height:var(--ava-cal-viewport-height, 100dvh);
+      top:var(--ava-cal-viewport-top, 0px);
+      bottom:auto;
+      overflow:hidden;
+      padding:10px;
+    }
+    #modalRoot .ava-cal-scroll-modal {
+      /* Misma anchura, colores, bordes y sombra originales del modal. */
+      display:flex;
+      flex-direction:column;
+      min-height:0;
+      max-height:min(90vh, calc(var(--ava-cal-viewport-height, 100dvh) - 20px));
+      max-height:min(90dvh, calc(var(--ava-cal-viewport-height, 100dvh) - 20px));
+      overflow:hidden;
+      padding:0;
+    }
+    #modalRoot .ava-cal-scroll-header {
+      flex:0 0 auto;
+      padding:22px 22px 0;
+      background:var(--surface);
+    }
+    #modalRoot .ava-cal-scroll-body {
+      /* Única zona desplazable; la cabecera y las acciones no se mueven. */
+      flex:1 1 auto;
+      min-height:0;
+      overflow-y:scroll;
+      overflow-x:hidden;
+      overscroll-behavior:contain;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-gutter:stable;
+      scrollbar-width:thin;
+      scrollbar-color:var(--primary) var(--surface-2);
+      padding:16px 22px 0;
+    }
+    #modalRoot .ava-cal-scroll-body::-webkit-scrollbar { width:8px; }
+    #modalRoot .ava-cal-scroll-body::-webkit-scrollbar-track {
+      background:var(--surface-2);
+      border-radius:999px;
+    }
+    #modalRoot .ava-cal-scroll-body::-webkit-scrollbar-thumb {
+      background:var(--primary);
+      border:2px solid var(--surface-2);
+      border-radius:999px;
+    }
+    #modalRoot .ava-cal-scroll-footer {
+      flex:0 0 auto;
+      margin-top:0;
+      padding:18px 22px 22px;
+      background:var(--surface);
+    }
+    @media (max-width:860px), (max-height:500px) {
+      /* MEJORA CALENDARIO SCROLL: pantallas estrechas, horizontales y teclado visible. */
+      #modalRoot .ava-cal-scroll-modal {
+        max-width:100%;
+        max-height:calc(var(--ava-cal-viewport-height, 100dvh) - 12px);
+        overflow:hidden; /* Sobrescribe únicamente el overflow:auto móvil de .calendar-modal. */
+      }
+      #modalRoot .ava-cal-backdrop { padding:6px; }
+      #modalRoot .ava-cal-scroll-header { padding:12px 16px 0; }
+      #modalRoot .ava-cal-scroll-body { padding:12px 16px 0; }
+      #modalRoot .ava-cal-scroll-footer { padding:12px 16px; }
+    }
+
     @media print {
       @page { size:auto; margin:12mm; }
       body * { visibility:hidden !important; }
@@ -825,6 +892,94 @@ function modal(html) {
   initIcons();
 }
 function closeModal() { $('#modalRoot').innerHTML = ''; }
+
+/* MEJORA CALENDARIO SCROLL: utilidades exclusivas de los modales del calendario.
+   Se reorganizan los nodos ya creados, sin alterar IDs, eventos ni operaciones de Firestore. */
+const avaCalendarModalScrollState = { locked:false, scrollY:0, original:null, controller:null, observer:null };
+function avaCalendarModalRestoreScroll() {
+  const state=avaCalendarModalScrollState;
+  if (!state.locked || $('#modalRoot .ava-cal-scroll-modal')) return;
+  state.controller?.abort(); state.controller=null;
+  const original=state.original;
+  if (original) {
+    Object.assign(document.body.style, original.body);
+    Object.assign(document.documentElement.style, original.html);
+  }
+  state.locked=false; state.original=null;
+  window.scrollTo(0,state.scrollY);
+}
+function avaCalendarModalEnableScroll() {
+  const root=$('#modalRoot');
+  const panel=$('.modal',root);
+  const backdrop=$('.modal-backdrop',root);
+  if (!panel || !backdrop) return;
+
+  // MEJORA CALENDARIO SCROLL: reutiliza el contenido original en tres zonas fijas/desplazables.
+  const children=Array.from(panel.children);
+  const header=document.createElement('div'); header.className='ava-cal-scroll-header';
+  const body=document.createElement('div'); body.className='ava-cal-scroll-body';
+  const footer=document.createElement('div'); footer.className='ava-cal-scroll-footer modal-actions';
+  if (children[0]) header.appendChild(children[0]);
+  const originalActions=children.find(el=>el.classList.contains('modal-actions'));
+  children.forEach(el=>{
+    if(el===header.firstElementChild) return;
+    if(el===originalActions) { while(el.firstChild) footer.appendChild(el.firstChild); }
+    else body.appendChild(el);
+  });
+  panel.replaceChildren(header,body,footer);
+  panel.classList.add('ava-cal-scroll-modal');
+  backdrop.classList.add('ava-cal-backdrop');
+
+  // MEJORA CALENDARIO SCROLL: inmoviliza la página y guarda/restaura su posición exacta.
+  const state=avaCalendarModalScrollState;
+  state.controller?.abort();
+  state.controller=new AbortController();
+  const signal=state.controller.signal;
+  if (!state.locked) {
+    state.scrollY=window.scrollY;
+    const b=document.body.style, h=document.documentElement.style;
+    state.original={
+      body:{position:b.position,top:b.top,left:b.left,right:b.right,width:b.width,overflow:b.overflow},
+      html:{overflow:h.overflow}
+    };
+    b.position='fixed'; b.top=`-${state.scrollY}px`; b.left='0'; b.right='0'; b.width='100%'; b.overflow='hidden';
+    h.overflow='hidden'; state.locked=true;
+  }
+  if (!state.observer) {
+    // MEJORA CALENDARIO SCROLL: detecta también cierres tras guardar o cambios de modal.
+    state.observer=new MutationObserver(avaCalendarModalRestoreScroll);
+    state.observer.observe(root,{childList:true});
+  }
+
+  // MEJORA CALENDARIO SCROLL: permite cerrar por Esc o tocando fuera del cuadro.
+  document.addEventListener('keydown',ev=>{
+    if(ev.key==='Escape' && panel.isConnected) { ev.preventDefault(); closeModal(); }
+  },{signal});
+  backdrop.addEventListener('click',ev=>{
+    if(ev.target===backdrop) closeModal();
+  },{signal});
+
+  // MEJORA CALENDARIO SCROLL: el alto sigue al viewport visible cuando aparece el teclado.
+  const adaptViewport=()=>{
+    if(!panel.isConnected) return;
+    const vv=window.visualViewport;
+    backdrop.style.setProperty('--ava-cal-viewport-height',`${vv?vv.height:window.innerHeight}px`);
+    backdrop.style.setProperty('--ava-cal-viewport-top',`${vv?vv.offsetTop:0}px`);
+  };
+  const showFocusedField=()=>{
+    const field=panel.contains(document.activeElement)?document.activeElement:null;
+    if(!field || !field.matches('input, select, textarea')) return;
+    field.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+  };
+  window.visualViewport?.addEventListener('resize',()=>{
+    adaptViewport(); setTimeout(showFocusedField,80);
+  },{signal});
+  window.visualViewport?.addEventListener('scroll',adaptViewport,{signal});
+  window.addEventListener('resize',adaptViewport,{signal});
+  panel.addEventListener('focusin',()=>setTimeout(showFocusedField,150),{signal});
+  adaptViewport();
+}
+
 
 async function recomputeProductCost(description) {
   const productId = normalizeDocId(description);
@@ -3273,6 +3428,8 @@ function renderCalendario() {
       <div class="modal-actions"><button class="btn btn-soft" id="cancelCalendarReservation" type="button">Cerrar</button><button class="btn btn-primary" id="saveCalendarReservation" type="button"><i data-lucide="save"></i> ${editing?'Guardar cambios':'Guardar reserva'}</button></div>
     `);
     $('#modalRoot .modal')?.classList.add('calendar-modal');
+    // MEJORA CALENDARIO SCROLL: se aplica también en modo edición.
+    avaCalendarModalEnableScroll();
     const serviceSelect=$('#reservationService');
     const serviceSelected=()=>services.find(s=>s.id===serviceSelect.value);
     const updateNights=()=>{
@@ -3353,6 +3510,8 @@ function renderCalendario() {
         <button class="btn btn-primary" id="registerReservationArrival" type="button"><i data-lucide="log-in"></i> Registrar llegada</button>
       </div>
     `);
+    // MEJORA CALENDARIO SCROLL: detalle con cabecera y acciones fijas.
+    avaCalendarModalEnableScroll();
     $('#closeReservationDetail').addEventListener('click',closeModal);
     $('#closeReservationDetailBottom').addEventListener('click',closeModal);
     $('#editReservation').addEventListener('click',()=>{closeModal();if(room)openCalendarReservationModal({room,start:reservation.fechaEntrada,end:reservation.fechaSalida,reservation});});
@@ -3373,6 +3532,8 @@ function renderCalendario() {
     modal(`<div style="display:flex;justify-content:space-between;gap:12px"><div><h3>Historial de reservas canceladas</h3><p class="muted" style="margin:0">Las reservas canceladas no ocupan espacio en el calendario.</p></div><button class="btn btn-soft btn-sm" id="closeCancelledHistory" type="button"><i data-lucide="x"></i></button></div>
       ${cancelled.length?`<div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Huésped</th><th>Habitación</th><th>Entrada</th><th>Salida</th><th>Teléfono</th></tr></thead><tbody>${cancelled.map(r=>`<tr><td>${escapeHtml(r.clienteNombre||'-')}</td><td>${escapeHtml(r.habitacionNombre||'-')}</td><td>${escapeHtml(r.fechaEntrada||'-')}</td><td>${escapeHtml(r.fechaSalida||'-')}</td><td>${escapeHtml(r.telefono||'-')}</td></tr>`).join('')}</tbody></table></div>`:emptyState('Todavía no hay reservas canceladas.')}
       <div class="modal-actions"><button class="btn btn-soft" id="closeCancelledHistoryBottom" type="button">Cerrar</button></div>`);
+    // MEJORA CALENDARIO SCROLL: historial de canceladas con desplazamiento interno.
+    avaCalendarModalEnableScroll();
     $('#closeCancelledHistory').addEventListener('click',closeModal);
     $('#closeCancelledHistoryBottom').addEventListener('click',closeModal);
   }
